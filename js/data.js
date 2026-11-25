@@ -2,7 +2,7 @@
 // Every image is drawn on the same 1100 × 1188 canvas, so layers line up when stacked.
 // bbox = the visible part of each decal as fractions of that canvas [x0, y0, x1, y1].
 
-export const V = '1'; // cache-busting version for images (bump with ?v= in the HTML)
+export const V = '2'; // cache-busting version for images (bump with ?v= in the HTML)
 
 export const DENIM = [
   { id: 'grey', name: 'Grey', swatch: '#7c7c79' },
@@ -55,3 +55,38 @@ export const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: re
 export const CUSTOM_FROM = 'From 750 zł';
 export const LEAD_TIME = 'Made to order · up to 2 weeks';
 export const STUDIO_EMAIL = 'hello@jackobbuczynski.com';
+
+// Load an image into an <img>, retrying once if the request fails (e.g. while GitHub Pages is
+// still publishing). Resolves when the picture is decoded, so it can be shown without a gap.
+// A picture that still fails gets .is-broken (hidden) instead of a broken-image box.
+export function loadInto(im, src, tries = 2) {
+  if (im._loading && im._src === src) return im._loading;
+  im._src = src;
+  im._loading = new Promise((resolve, reject) => {
+    const attempt = (left) => {
+      im.onload = () => {
+        im.classList.remove('is-broken');
+        (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => resolve(im));
+      };
+      im.onerror = () => {
+        if (left > 1) setTimeout(() => attempt(left - 1), 700);
+        else { im.classList.add('is-broken'); im._loading = null; reject(new Error(`Could not load ${src}`)); }
+      };
+      im.src = left === tries ? src : `${src}${src.includes('?') ? '&' : '?'}retry=${Date.now()}`;
+    };
+    attempt(tries);
+  });
+  return im._loading;
+}
+
+// For <img> tags written into the page: retry once, then hide instead of showing a broken box.
+export function guardImages(root) {
+  root.querySelectorAll('img').forEach((im) => {
+    im.addEventListener('error', function retry() {
+      if (im.dataset.retried) { im.classList.add('is-broken'); return; }
+      im.dataset.retried = '1';
+      const src = im.getAttribute('src');
+      setTimeout(() => { im.src = `${src}${src.includes('?') ? '&' : '?'}retry=${Date.now()}`; }, 700);
+    });
+  });
+}

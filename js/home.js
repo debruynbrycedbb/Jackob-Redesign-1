@@ -1,7 +1,7 @@
 // Landing page: decals travel past the jacket and land on its back one after another.
 // Pick a decal that has passed (or one that is coming) and it rolls back onto the jacket;
 // automatic cycling then stops until the play button is pressed again.
-import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion } from './data.js?v=1';
+import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion, loadInto } from './data.js?v=2';
 
 const ORDER = [
   'eye-black', 'back-rainbow', 'eye-sea-green', 'sleeve-silver', 'eye-pink', 'back-blue',
@@ -36,8 +36,7 @@ for (const d of DENIM) {
   const im = new Image(1100, 1188);
   im.alt = '';
   im.decoding = 'async';
-  if (d.id === denim) { im.src = img('jackets', d.id); im.classList.add('is-on'); im.fetchPriority = 'high'; }
-  else im.dataset.src = img('jackets', d.id);
+  if (d.id === denim) { im.fetchPriority = 'high'; im.classList.add('is-on'); loadInto(im, img('jackets', d.id)).catch(() => {}); }
   bases.append(im);
   baseImgs[d.id] = im;
 
@@ -52,14 +51,27 @@ for (const d of DENIM) {
   swatchBox.append(b);
 }
 
+// Swap the jacket only once the new one has loaded, so the stage is never left empty.
+let shownDenim = denim;
+let denimReq = 0;
+function pressSwatch(id) {
+  swatchBox.querySelectorAll('.swatch').forEach((b, i) => b.setAttribute('aria-pressed', String(DENIM[i].id === id)));
+}
 function setDenim(id) {
   denim = id;
-  for (const [k, im] of Object.entries(baseImgs)) {
-    if (k === id && im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
-    im.classList.toggle('is-on', k === id);
-  }
-  swatchBox.querySelectorAll('.swatch').forEach((b, i) => b.setAttribute('aria-pressed', String(DENIM[i].id === id)));
+  pressSwatch(id);
   updateMake();
+  const req = ++denimReq;
+  loadInto(baseImgs[id], img('jackets', id)).then(() => {
+    if (req !== denimReq) return;
+    shownDenim = id;
+    for (const [k, im] of Object.entries(baseImgs)) im.classList.toggle('is-on', k === id);
+  }).catch(() => {
+    if (req !== denimReq) return;
+    denim = shownDenim; // keep the jacket that is showing and put the swatch back
+    pressSwatch(denim);
+    updateMake();
+  });
 }
 
 /* ---------- Decals ---------- */
@@ -76,7 +88,7 @@ const decals = ORDER.map((id, i) => {
   im.alt = '';
   im.decoding = 'async';
   const near = Math.abs(wrap(i - current)) <= 2;
-  if (near) im.src = img('decals', id); else im.dataset.src = img('decals', id);
+  if (near) loadInto(im, img('decals', id)).catch(() => {}); else im.dataset.src = img('decals', id);
   el.append(im);
   el.addEventListener('click', () => {
     if (i === current) return;
@@ -87,12 +99,13 @@ const decals = ORDER.map((id, i) => {
   return el;
 });
 
-// Load the far decals once the first screen is in.
+// Load the far decals and the other two denims once the first screen is in.
 addEventListener('load', () => {
   decals.forEach((el) => {
     const im = el.querySelector('img');
-    if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
+    if (im.dataset.src) { loadInto(im, im.dataset.src).catch(() => {}); delete im.dataset.src; }
   });
+  DENIM.forEach((d) => loadInto(baseImgs[d.id], img('jackets', d.id)).catch(() => {}));
 }, { once: true });
 
 function wrap(o) {

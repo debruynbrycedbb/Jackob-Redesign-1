@@ -1,7 +1,8 @@
 // The Collection: rows of jackets. The first card is the grey jacket switching between
-// eye and sleeve-fringe combinations; the others are fixed designs.
+// eye and sleeve-fringe combinations and opens the designer (the only customisable product);
+// the others are fixed designs, ordered as shown.
 // Rule: a full back fringe never shares a jacket with an eye or a sleeve fringe.
-import { DENIM, DECALS, img, designUrl, reduceMotion, CUSTOM_FROM, LEAD_TIME } from './data.js?v=1';
+import { DENIM, DECALS, img, designUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=2';
 
 const PRICE = '[Price]'; // per-jacket prices to be supplied by the studio
 
@@ -44,6 +45,10 @@ function title({ back = '', sleeve = '' }) {
   if (back) return DECALS[back].name;
   return `${DECALS[sleeve].name.replace(' Fringe', '')} Sleeve Fringe`;
 }
+const layers = (p, lazy) =>
+  layer('jackets', p.denim, 'jacket-img', lazy) +
+  (p.sleeve ? layer('decals', p.sleeve, '', lazy) : '') +
+  (p.back ? layer('decals', p.back, '', lazy) : '');
 const layer = (folder, id, cls, lazy) =>
   `<img class="${cls}" src="${img(folder, id, true)}" width="600" height="648" alt="" decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
 
@@ -55,7 +60,7 @@ grid.insertAdjacentHTML('beforeend', `
     <a href="design.html?denim=grey&amp;back=${COMBOS[0][0]}&amp;sleeve=${COMBOS[0][1]}" data-live-link>
       <div class="card__media">
         <span class="card__tag mono"><span class="dot" aria-hidden="true"></span>Design yours</span>
-        <div class="card__layers is-long" role="img" aria-label="Grey denim jacket switching between eye appliqué and sleeve fringe colours" data-live>
+        <div class="card__layers" role="img" aria-label="Grey denim jacket switching between eye appliqué and sleeve fringe colours" data-live>
           ${layer('jackets', 'grey', 'jacket-img', false)}
           ${sleeves.map((s) => layer('decals', s, 'fade-layer', false).replace('<img ', `<img data-id="${s}" `)).join('')}
           ${eyes.map((e) => layer('decals', e, 'fade-layer', false).replace('<img ', `<img data-id="${e}" `)).join('')}
@@ -71,34 +76,68 @@ grid.insertAdjacentHTML('beforeend', `
     <button class="card__pause" type="button" data-live-pause aria-label="Pause the changing designs"></button>
   </li>`);
 
-/* ---------- Fixed designs ---------- */
+/* ---------- Fixed designs: sold as shown, not customisable ---------- */
 PRODUCTS.forEach((p, i) => {
   const lazy = i >= 3;
-  const long = Boolean(p.sleeve) || (p.back || '').startsWith('back-');
   const name = title(p);
   const kind = describe(p);
   const alt = `${denimName(p.denim)} denim jacket, back view: ${name.toLowerCase()} (${kind.toLowerCase()})`;
   grid.insertAdjacentHTML('beforeend', `
-    <li class="card">
-      <a href="${designUrl(p).replace(/&/g, '&amp;')}">
+    <li class="card card--fixed">
+      <button class="card__open" type="button" data-product="${i}" aria-label="Order ${esc(name)}">
         <div class="card__media">
-          <div class="card__layers${long ? ' is-long' : ''}" role="img" aria-label="${esc(alt)}">
-            ${layer('jackets', p.denim, 'jacket-img', lazy)}
-            ${p.sleeve ? layer('decals', p.sleeve, '', lazy) : ''}
-            ${p.back ? layer('decals', p.back, '', lazy) : ''}
-          </div>
+          <div class="card__layers" role="img" aria-label="${esc(alt)}">${layers(p, lazy)}</div>
         </div>
-        <div class="card__info">
-          <div class="card__row"><h2 class="card__name label">${esc(name)}</h2><span class="card__price">${PRICE}</span></div>
-          <p class="card__meta mono">${denimName(p.denim)} denim · ${kind}</p>
-          <span class="card__cta mono">Order this design →</span>
-        </div>
-      </a>
+      </button>
+      <div class="card__info">
+        <div class="card__row"><h2 class="card__name label">${esc(name)}</h2><span class="card__price">${PRICE}</span></div>
+        <p class="card__meta mono">${denimName(p.denim)} denim · ${kind}</p>
+        <button class="card__cta mono" type="button" data-product="${i}">Order this jacket →</button>
+      </div>
     </li>`);
 });
+guardImages(grid);
+
+/* ---------- Order a fixed jacket ---------- */
+const dialog = document.querySelector('[data-dialog]');
+const dlgMedia = dialog.querySelector('[data-order-media]');
+const dlgName = dialog.querySelector('[data-order-name]');
+const dlgMeta = dialog.querySelector('[data-order-meta]');
+const dlgPrice = dialog.querySelector('[data-order-price]');
+const dlgSize = dialog.querySelector('[data-order-size]');
+const dlgMsg = dialog.querySelector('[data-order-msg]');
+let chosen = null;
+
+grid.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-product]');
+  if (!b) return;
+  chosen = PRODUCTS[Number(b.dataset.product)];
+  dlgMedia.innerHTML = layers(chosen, false);
+  guardImages(dlgMedia);
+  dlgName.textContent = title(chosen);
+  dlgMeta.textContent = `${denimName(chosen.denim)} denim · ${describe(chosen)}`;
+  dlgPrice.textContent = PRICE;
+  dlgSize.value = '';
+  dlgMsg.textContent = '';
+  dialog.showModal();
+});
+dialog.querySelector('[data-order-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!dlgSize.value) { dlgMsg.textContent = 'Choose a size to order this jacket.'; dlgSize.focus(); return; }
+  const body = [
+    'Hello, I would like to order this jacket from the collection:', '',
+    `Jacket: ${title(chosen)}`, `Denim: ${denimName(chosen.denim)}`, `Design: ${describe(chosen)}`,
+    `Size: ${dlgSize.value}`, `Price: ${PRICE}`,
+  ].join('\n');
+  // No online checkout yet: the order opens in the customer's email app, addressed to the studio.
+  location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Jacket order: ${title(chosen)}`)}&body=${encodeURIComponent(body)}`;
+});
+dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
 /* ---------- Animate card 1 ---------- */
 const live = document.querySelector('[data-live]');
+guardImages(live);
 const liveLink = document.querySelector('[data-live-link]');
 const liveMeta = document.querySelector('[data-live-meta]');
 const pauseBtn = document.querySelector('[data-live-pause]');

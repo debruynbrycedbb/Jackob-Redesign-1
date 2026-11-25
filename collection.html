@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Collection · Jackob Buczynski</title>
-  <meta name="description" content="Denim jackets by Jackob Buczynski: eye appliqués, full back fringes and sleeve fringes on grey, blue and light blue denim. Order one as shown or design your own.">
+  <meta name="description" content="Denim jackets by Jackob Buczynski: eye appliqués, full back fringes and sleeve fringes on grey, blue and light blue denim, ordered as shown.">
   <link rel="canonical" href="https://debruynbrycedbb.github.io/Jackob-Redesign-1/collection.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Collection · Jackob Buczynski">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,8 @@
       <a class="logo" href="./" aria-label="Jackob Buczynski, home">JB.</a>
       <nav class="nav" aria-label="Main">
         <a class="label draw" href="collection.html" aria-current="page"><span class="hide-sm">The&nbsp;</span>Collection</a>
-        <a class="label draw" href="#contact">Contact</a>
+        <a class="label draw" href="about.html">About</a>
+        <a class="label draw" href="contact.html">Contact</a>
       </nav>
       <a class="header-cta label" href="design.html">Design yours
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
@@ -35,10 +36,12 @@
   </header>
 
   <main id="main">
-    <div class="page-head">
-      <p class="mono">Denim jackets · Reworked by hand</p>
-      <h1 class="display">The <span class="outline">Collection</span></h1>
-      <p class="mono page-head__intro">Eye appliqués, full back fringes and sleeve fringes on three washes of denim. Order a jacket as shown, or start from it and make your own.</p>
+    <div class="page-head page-head--row">
+      <div>
+        <p class="mono">Denim jackets · Reworked by hand</p>
+        <h1 class="display">The <span class="outline">Collection</span></h1>
+      </div>
+      <p class="mono page-head__intro">Eye appliqués, full back fringes and sleeve fringes on three washes of denim. Want your own combination? <a class="draw" href="design.html">Design yours</a>.</p>
     </div>
 
     <div class="grid-wrap">
@@ -46,15 +49,47 @@
     </div>
   </main>
 
-  <footer class="site-footer" id="contact">
+  <dialog class="order" data-dialog aria-labelledby="order-name">
+    <form class="order__body" data-order-form novalidate>
+      <p class="mono">Order request</p>
+      <div class="order__product">
+        <div class="order__media card__layers" data-order-media aria-hidden="true"></div>
+        <div>
+          <h2 id="order-name" data-order-name></h2>
+          <p class="mono order__meta" data-order-meta></p>
+          <p class="order__price" data-order-price></p>
+        </div>
+      </div>
+      <div class="select-wrap">
+        <label class="visually-hidden" for="order-size">Size</label>
+        <select id="order-size" data-order-size>
+          <option value="">Choose a size</option>
+          <option>[XS]</option>
+          <option>[S]</option>
+          <option>[M]</option>
+          <option>[L]</option>
+          <option>[XL]</option>
+        </select>
+      </div>
+      <p class="mono order__msg" data-order-msg role="status"></p>
+      <p>This jacket is sold as shown. Online payment isn't connected yet, so the order opens in your email app, addressed to the studio. They confirm the price, size and delivery before sending it.</p>
+      <p class="mono" style="font-size:10.5px;letter-spacing:.12em">[Checkout to be connected]</p>
+      <div class="order__actions">
+        <button class="btn" type="submit">Email this order
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+        </button>
+        <button class="btn btn--ghost" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
     <div class="site-footer__inner">
       <p class="mono">Remade in Barcelona</p>
-      <p class="mono">Jackob Buczynski Studio · Kolejowa 11/13 · Warsaw 01-217</p>
-      <p class="mono"><a class="draw" href="tel:+48728835557">+48 728 835 557</a></p>
-      <p class="mono"><a class="draw" href="mailto:hello@jackobbuczynski.com">hello@jackobbuczynski.com</a></p>
+      <p class="mono">© 2026 Jackob Buczynski</p>
     </div>
   </footer>
 
-  <script type="module" src="js/collection.js?v=1"></script>
+  <script type="module" src="js/collection.js?v=2"></script>
 </body>
 </html>

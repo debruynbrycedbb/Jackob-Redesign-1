@@ -1,6 +1,6 @@
 // Design yours: pick the denim, the back (eye appliqué or full back fringe) and the sleeves.
 // A full back fringe already includes the sleeves, so it never goes with an eye or a sleeve fringe.
-import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=1';
+import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL, loadInto } from './data.js?v=2';
 
 const $ = (s) => document.querySelector(s);
 const preview = $('[data-preview]');
@@ -28,7 +28,6 @@ function layerFor(folder, id) {
     im.alt = '';
     im.decoding = 'async';
     im.className = `layer${folder === 'jackets' ? ' jacket-img' : ''}`;
-    im.src = img(folder, id);
     im.style.zIndex = folder === 'jackets' ? 1 : DECALS[id].kind === 'sleeve' ? 2 : 3;
     preview.append(im);
     layers[key] = im;
@@ -74,6 +73,7 @@ const denimName = () => DENIM.find((d) => d.id === state.denim).name;
 const backName = () => (state.back ? `${DECALS[state.back].name}${state.back.startsWith('back-') ? ' (full back)' : ''}` : 'None');
 const sleeveName = () => (state.sleeve ? DECALS[state.sleeve].name : 'None');
 
+let renderReq = 0;
 function render() {
   const fullBack = state.back.startsWith('back-');
   if (fullBack) state.sleeve = '';
@@ -84,11 +84,16 @@ function render() {
   });
   $('[data-sleeve-note]').hidden = !fullBack;
 
+  // Swap the picture once every new layer has loaded, so the jacket never flashes empty.
   const want = new Set([`jackets/${state.denim}`]);
   if (state.back) want.add(`decals/${state.back}`);
   if (state.sleeve) want.add(`decals/${state.sleeve}`);
-  want.forEach((k) => { const [f, id] = k.split('/'); layerFor(f, id); });
-  Object.entries(layers).forEach(([k, im]) => im.classList.toggle('is-on', want.has(k)));
+  const req = ++renderReq;
+  Promise.allSettled([...want].map((k) => { const [f, id] = k.split('/'); return loadInto(layerFor(f, id), img(f, id)); }))
+    .then(() => {
+      if (req !== renderReq) return;
+      Object.entries(layers).forEach(([k, im]) => im.classList.toggle('is-on', want.has(k)));
+    });
 
   $('[data-choice="denim"]').textContent = denimName();
   $('[data-choice="back"]').textContent = state.back ? DECALS[state.back].name : 'None';
