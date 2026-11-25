@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design yours · Jackob Buczynski</title>
+  <meta name="description" content="Design your own Jackob Buczynski denim jacket: choose the denim, an eye appliqué or a full back fringe, and sleeve fringes. Made to order by hand.">
+  <link rel="canonical" href="https://debruynbrycedbb.github.io/Jackob-Redesign-1/design.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design yours · Jackob Buczynski">
+  <meta property="og:description" content="Choose the denim, the back and the sleeves. Made to order by hand.">
+  <meta property="og:image" content="https://debruynbrycedbb.github.io/Jackob-Redesign-1/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#efeee7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./" aria-label="Jackob Buczynski, home">JB.</a>
+      <nav class="nav" aria-label="Main">
+        <a class="label draw" href="collection.html"><span class="hide-sm">The&nbsp;</span>Collection</a>
+        <a class="label draw" href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta label" href="design.html" aria-current="page">Design yours
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="studio">
+    <section class="studio__preview" aria-label="Preview">
+      <div class="studio__sticky">
+        <p class="mono">Made to order · By hand</p>
+        <h1 class="studio__title"><span class="display">Design <span class="outline">yours</span></span></h1>
+        <div class="preview" role="img" aria-label="Your jacket" data-preview></div>
+        <p class="preview__caption mono" aria-live="polite" data-caption></p>
+      </div>
+    </section>
+
+    <form class="panel" data-form novalidate>
+      <fieldset class="step">
+        <legend class="mono"><span><span class="step__num">01</span>Denim</span><span class="step__choice" data-choice="denim"></span></legend>
+        <div class="denim-opts" role="radiogroup" aria-label="Denim" data-denim></div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend class="mono"><span><span class="step__num">02</span>Back</span><span class="step__choice" data-choice="back"></span></legend>
+        <div role="radiogroup" aria-label="Back" data-back></div>
+        <p class="step__note mono">An eye appliqué or a full back fringe: one per jacket.</p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend class="mono"><span><span class="step__num">03</span>Sleeves</span><span class="step__choice" data-choice="sleeve"></span></legend>
+        <div class="options" role="radiogroup" aria-label="Sleeve fringe" data-sleeve></div>
+        <p class="step__note mono" data-sleeve-note hidden>The full back fringe already runs down the sleeves. Choose an eye or no back to add a sleeve fringe.</p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend class="mono"><span><span class="step__num">04</span>Size</span></legend>
+        <div class="select-wrap">
+          <label class="visually-hidden" for="size">Size</label>
+          <select id="size" data-size>
+            <option value="">Choose a size</option>
+            <option>[XS]</option>
+            <option>[S]</option>
+            <option>[M]</option>
+            <option>[L]</option>
+            <option>[XL]</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="summary">
+        <p class="mono">Your jacket</p>
+        <div class="summary__row">
+          <p class="summary__name label" data-summary></p>
+          <span class="summary__price" data-price></span>
+        </div>
+        <p class="summary__small mono" data-lead></p>
+        <button class="btn" type="submit" data-order>Order this jacket
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+        </button>
+        <p class="summary__small mono" data-size-msg role="status"></p>
+      </div>
+    </form>
+  </main>
+
+  <dialog class="order" data-dialog aria-labelledby="order-title">
+    <div class="order__body">
+      <p class="mono">Order request</p>
+      <h2 id="order-title">Your jacket is ready to order</h2>
+      <dl class="order__list" data-order-list></dl>
+      <p>Online payment isn't connected yet. Send this design to the studio and they will confirm the price, size and delivery before work starts.</p>
+      <p class="mono" style="font-size:10.5px;letter-spacing:.12em">[Checkout to be connected]</p>
+      <div class="order__actions">
+        <a class="btn" href="mailto:hello@jackobbuczynski.com" data-mail>Email this order
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+        </a>
+        <button class="btn btn--ghost" type="button" data-close>Keep designing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__inner">
+      <p class="mono">Remade in Barcelona</p>
+      <p class="mono">Jackob Buczynski Studio · Kolejowa 11/13 · Warsaw 01-217</p>
+      <p class="mono"><a class="draw" href="tel:+48728835557">+48 728 835 557</a></p>
+      <p class="mono"><a class="draw" href="mailto:hello@jackobbuczynski.com">hello@jackobbuczynski.com</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/design.js?v=1"></script>
+</body>
+</html>

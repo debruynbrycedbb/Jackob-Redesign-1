@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jackob Buczynski · Hand-embellished denim jackets</title>
+  <meta name="description" content="One-of-a-kind denim jackets reworked by hand by Jackob Buczynski. Watch the eye appliqués and fringes cycle across the jacket, pick one to try it on, then design your own.">
+  <link rel="canonical" href="https://debruynbrycedbb.github.io/Jackob-Redesign-1/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jackob Buczynski · Hand-embellished denim jackets">
+  <meta property="og:description" content="Pick an eye appliqué or a fringe and try it on the jacket. Then design your own.">
+  <meta property="og:image" content="https://debruynbrycedbb.github.io/Jackob-Redesign-1/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#efeee7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="assets/img/jackets/grey.webp?v=1" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/decals/eye-sea-green.webp?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="./" aria-label="Jackob Buczynski, home">JB.</a>
+      <nav class="nav" aria-label="Main">
+        <a class="label draw" href="collection.html"><span class="hide-sm">The&nbsp;</span>Collection</a>
+        <a class="label draw" href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta label" href="design.html">Design yours
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="hero">
+    <p class="hero__eyebrow mono">One of a kind · Made by hand</p>
+    <div class="hero__title">
+      <h1 class="display"><span class="line">Jackob</span> <span class="line outline">Buczynski</span></h1>
+      <p class="hero__count mono" aria-live="off"><span data-count>03</span> / <span data-total>13</span></p>
+    </div>
+
+    <section class="stage" aria-label="Jacket designs" data-stage>
+      <div class="jacket" data-jacket>
+        <div class="jacket__base" data-bases></div>
+        <!-- decals are added by js/home.js -->
+      </div>
+    </section>
+
+    <p class="hero__name" aria-live="polite" data-name>
+      <span class="label" data-name-title>Sea Green Eye</span>
+      <span class="mono" data-name-kind>Hand embellished</span>
+    </p>
+  </main>
+
+  <div class="controls">
+    <div class="controls__inner">
+      <div class="controls__left">
+        <button class="cycle mono is-playing" type="button" aria-pressed="false" data-cycle>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="cycle__text" data-cycle-text>Designs cycle automatically</span>
+        </button>
+        <span class="mono sep hint" aria-hidden="true">·</span>
+        <span class="mono hint">Pick one to try it on</span>
+      </div>
+      <div class="controls__cta">
+        <a class="btn" href="design.html" data-make>Make it yours
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+        </a>
+      </div>
+      <div class="controls__right" role="group" aria-label="Denim colour">
+        <span class="mono">Denim</span>
+        <div class="swatches" data-swatches></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__inner">
+      <p class="mono">Remade in Barcelona</p>
+      <p class="mono">Jackob Buczynski Studio · Kolejowa 11/13 · Warsaw 01-217</p>
+      <p class="mono"><a class="draw" href="tel:+48728835557">+48 728 835 557</a></p>
+      <p class="mono"><a class="draw" href="mailto:hello@jackobbuczynski.com">hello@jackobbuczynski.com</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js?v=1"></script>
+</body>
+</html>
