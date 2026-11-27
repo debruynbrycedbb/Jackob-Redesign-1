@@ -1,6 +1,7 @@
 // Design yours: pick the denim, the back (eye appliqué or full back fringe) and the sleeves.
 // A full back fringe already includes the sleeves, so it never goes with an eye or a sleeve fringe.
-import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL, loadInto } from './data.js?v=5';
+import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL, loadInto } from './data.js?v=6';
+import { t } from './i18n.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const preview = $('[data-preview]');
@@ -134,8 +135,8 @@ form.addEventListener('submit', (e) => {
     'Hello, I would like to order this jacket:', '',
     ...rows.map(([k, v]) => `${k}: ${v}`), '',
     `Design link: ${location.href}`,
-  ].join('\n');
-  $('[data-mail]').href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Jacket order: ${caption.textContent}`)}&body=${encodeURIComponent(body)}`;
+  ].map(t).join('\n');
+  $('[data-mail]').href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(t(`Jacket order: ${caption.textContent}`))}&body=${encodeURIComponent(body)}`;
   dialog.showModal();
 });
 $('[data-close]').addEventListener('click', () => dialog.close());

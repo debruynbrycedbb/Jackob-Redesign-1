@@ -2,7 +2,8 @@
 // eye and sleeve-fringe combinations and opens the designer (the only customisable product);
 // the others are fixed designs, ordered as shown.
 // Rule: a full back fringe never shares a jacket with an eye or a sleeve fringe.
-import { DENIM, DECALS, img, designUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=5';
+import { DENIM, DECALS, img, designUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=6';
+import { t } from './i18n.js?v=6';
 
 const PRICE = '[Price]'; // per-jacket prices to be supplied by the studio
 
@@ -128,9 +129,9 @@ dialog.querySelector('[data-order-form]').addEventListener('submit', (e) => {
     'Hello, I would like to order this jacket from the collection:', '',
     `Jacket: ${title(chosen)}`, `Denim: ${denimName(chosen.denim)}`, `Design: ${describe(chosen)}`,
     `Size: ${dlgSize.value}`, `Price: ${PRICE}`,
-  ].join('\n');
+  ].map(t).join('\n');
   // No online checkout yet: the order opens in the customer's email app, addressed to the studio.
-  location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Jacket order: ${title(chosen)}`)}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(t(`Jacket order: ${title(chosen)}`))}&body=${encodeURIComponent(body)}`;
 });
 dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });

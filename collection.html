@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jb-lang');if(l==='es'){document.documentElement.lang='es';document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},1500)}}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +30,12 @@
         <a class="label draw" href="about.html">About</a>
         <a class="label draw" href="contact.html">Contact</a>
       </nav>
-      <a class="header-cta label" href="design.html">Design yours
-        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
-      </a>
+      <div class="header-right">
+        <div class="lang" data-lang-switch></div>
+        <a class="header-cta label" href="design.html">Design yours
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -90,6 +94,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/collection.js?v=5"></script>
+  <script type="module" src="js/collection.js?v=6"></script>
+  <script type="module" src="js/i18n.js?v=6"></script>
 </body>
 </html>

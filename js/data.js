@@ -2,7 +2,7 @@
 // Every image is drawn on the same 1100 × 1188 canvas, so layers line up when stacked.
 // bbox = the visible part of each decal as fractions of that canvas [x0, y0, x1, y1].
 
-export const V = '5'; // cache-busting version for images (bump with ?v= in the HTML)
+export const V = '6'; // cache-busting version for images (bump with ?v= in the HTML)
 
 export const DENIM = [
   { id: 'grey', name: 'Grey', swatch: '#7c7c79' },

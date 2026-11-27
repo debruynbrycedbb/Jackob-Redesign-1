@@ -1,7 +1,8 @@
 // The home journey: one jacket stays on screen and travels through the story.
 // Each section has a pose for the jacket (where it sits, how big, how it turns, whether it comes apart).
 // Between two sections the pose is blended by scroll position, then smoothed frame by frame.
-import { reduceMotion } from './data.js?v=5';
+import { reduceMotion } from './data.js?v=6';
+import { lang } from './i18n.js?v=6';
 
 const journey = document.querySelector('[data-journey]');
 const jacket = journey.querySelector('[data-jjacket]');
@@ -18,15 +19,15 @@ const EYE_NAME = { 'eye-pink': 'Pink eye', 'eye-sea-green': 'Sea green eye', 'ey
 // ry, rz = turn and tilt in degrees; ex = how far the layers come apart (0–1).
 const POSES = {
   desktop: {
-    hero: { x: 50, y: 56, h: 0.66, ry: 0, rz: 0, ex: 0 },
+    hero: { x: 50, y: 64, h: 0.56, ry: 0, rz: 0, ex: 0 },
     closer: { x: 67, y: 54, h: 0.92, ry: -16, rz: -5, ex: 0 },
     story: { x: 46, y: 55, h: 0.46, ry: 14, rz: 3, ex: 0 },
     timeline: { x: 57, y: 53, h: 0.56, ry: -10, rz: -2, ex: 0 },
     apart: { x: 25, y: 55, h: 0.6, ry: 0, rz: 0, ex: 1 },
-    impact: { x: 74, y: 53, h: 0.64, ry: -8, rz: 6, ex: 0 },
+    impact: { x: 78, y: 50, h: 0.56, ry: -8, rz: 6, ex: 0 },
   },
   tablet: {
-    hero: { x: 50, y: 56, h: 0.5, ry: 0, rz: 0, ex: 0 },
+    hero: { x: 50, y: 64, h: 0.48, ry: 0, rz: 0, ex: 0 },
     closer: { x: 71, y: 52, h: 0.46, ry: -14, rz: -5, ex: 0 },
     story: { x: 27, y: 54, h: 0.42, ry: 12, rz: 3, ex: 0 },
     timeline: { x: 76, y: 52, h: 0.4, ry: -10, rz: -2, ex: 0 },
@@ -34,7 +35,7 @@ const POSES = {
     impact: { x: 70, y: 27, h: 0.32, ry: -8, rz: 6, ex: 0 },
   },
   phone: {
-    hero: { x: 50, y: 50, h: 0.42, ry: 0, rz: 0, ex: 0 },
+    hero: { x: 50, y: 61, h: 0.38, ry: 0, rz: 0, ex: 0 },
     closer: { x: 52, y: 30, h: 0.44, ry: -14, rz: -4, ex: 0 },
     story: { x: 48, y: 29, h: 0.4, ry: 12, rz: 3, ex: 0 },
     timeline: { x: 52, y: 29, h: 0.4, ry: -10, rz: -2, ex: 0 },
@@ -127,7 +128,7 @@ const stats = journey.querySelector('[data-stats]');
 function countUp() {
   const nums = [...stats.querySelectorAll('[data-count-to]')];
   const start = performance.now();
-  const fmt = (n, el) => (el.dataset.format === 'kg' ? `+${Math.round(n).toLocaleString('en-GB')}` : String(Math.round(n)));
+  const fmt = (n, el) => (el.dataset.format === 'kg' ? `+${Math.round(n).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB')}` : String(Math.round(n)));
   const step = (now) => {
     const t = clamp((now - start) / 1400);
     const e = 1 - (1 - t) ** 3;
@@ -177,7 +178,7 @@ if (reduceMotion()) {
 
   let counted = false;
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !counted) { counted = true; countUp(); }
+    if (en.isIntersecting && !counted) { counted = true; stats.classList.add('is-counted'); countUp(); }
   }, { threshold: 0.4 }).observe(stats);
   // the real figures stay in the HTML until the count-up starts, so nobody ever sees zeros
 }
