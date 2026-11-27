@@ -329,6 +329,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reduce .ring__fg { stroke-dashoffset: calc(100 - var(--pct)); transition: none; }
 .jsource { margin: 22px 0 0; font-size: 10px; letter-spacing: .12em; opacity: .85; }
 
+/* phones only: an empty space in each section where the travelling jacket lands */
+.jslot { display: none; }
+
 /* reduced motion: no travelling jacket; each section shows its own still jacket */
 .jstatic { display: none; }
 .reduce .jstage { display: none; }
@@ -602,18 +605,26 @@ dialog.order::backdrop { background: rgba(26, 26, 24, .45); }
 }
 @media (max-width: 760px) {
   :root { --head: 104px; }
-  /* phones: the jacket stays in the top half; text panels slide over it, frosted so they stay readable */
+  /* phones: the jacket travels with the page. Each section keeps a free space (.jslot) beside its text;
+     the jacket swings in from the side into that space, turns, comes apart, and swings out to the next one.
+     The text is never covered. */
   .jdots { display: none; }
-  .jsec { align-items: end; padding-top: 52svh; padding-bottom: 40px; grid-template-columns: 1fr !important; }
-  .jsec .jtext { grid-column: 1 !important; max-width: none; padding: 20px 18px 22px; margin: 0 -8px;
-    background: rgba(239, 238, 231, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 4px; }
-  .jimpact .jtext { background: rgba(214, 36, 110, .9); }
+  .jstage { position: absolute; left: 0; right: 0; top: 0; height: 100%; margin-bottom: 0; }
+  .jjacket { top: 0; }
+  .jsec { grid-template-columns: 1fr !important; }
+  .jsec:not(.jhero) { min-height: 0; align-items: start; padding-top: 64px; padding-bottom: 56px; }
+  .jsec .jtext { grid-column: 1 !important; max-width: none; }
+  .jslot { display: block; height: min(46svh, 380px); margin: 18px 0 14px; }
+  .jcloser .jslot { height: min(52svh, 430px); margin-top: 6px; }
+  .japart .jslot { height: min(54svh, 440px); margin-top: 10px; }
+  .jhero .jslot { position: absolute; left: 0; right: 0; top: calc(61% - 19svh); height: 38svh; margin: 0; }
+  .reduce .jslot { display: none !important; }
+  .jimpact { padding-top: 72px !important; }
   .jhero { padding-top: calc(var(--head) + 18px); }
   .reduce .jsec:not(.jhero) { padding-top: calc(var(--head) + 24px); }
   .reduce .jsec .jstatic { grid-column: 1 !important; grid-row: 1; width: min(80%, 300px); }
   .reduce .jsec .jtext { grid-row: 2; }
   .reduce .jhero .jstatic { width: min(64vw, 34svh); top: 62%; }
-  .jhero .jtext { background: none; }
   .jhero__title { font-size: 21vw; white-space: normal; }
   .jhero__title span { display: block; }
   .jcue { display: none; }

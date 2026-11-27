@@ -1,8 +1,8 @@
 // The home journey: one jacket stays on screen and travels through the story.
 // Each section has a pose for the jacket (where it sits, how big, how it turns, whether it comes apart).
 // Between two sections the pose is blended by scroll position, then smoothed frame by frame.
-import { reduceMotion } from './data.js?v=6';
-import { lang } from './i18n.js?v=6';
+import { reduceMotion } from './data.js?v=7';
+import { lang } from './i18n.js?v=7';
 
 const journey = document.querySelector('[data-journey]');
 const jacket = journey.querySelector('[data-jjacket]');
@@ -11,6 +11,8 @@ const dots = document.querySelector('[data-jdots]');
 const eyeLayer = journey.querySelector('[data-eyes]');
 const eyeDots = [...journey.querySelectorAll('[data-eye]')];
 const pieceName = journey.querySelector('[data-piece-name]');
+const stage = journey.querySelector('.jstage');
+const slots = sections.map((s) => s.querySelector('[data-jslot]'));
 
 const EYES = ['eye-pink', 'eye-sea-green', 'eye-silver', 'eye-black'];
 const EYE_NAME = { 'eye-pink': 'Pink eye', 'eye-sea-green': 'Sea green eye', 'eye-silver': 'Silver eye', 'eye-black': 'Black eye' };
@@ -44,6 +46,19 @@ const POSES = {
   },
 };
 const KEYS = ['x', 'y', 'h', 'ry', 'rz', 'ex'];
+
+// Phones: the jacket moves with the page and lands in each section's free space (.jslot), so text never covers it.
+// x = where it sits across the screen (%); fill = jacket height as a share of its space (default 1); from = the side it swings in from (1 right, -1 left); it swings out
+// towards the side the next section's jacket comes from.
+const PHONE = {
+  hero: { x: 50, ry: 0, rz: 0, ex: 0, from: 0 },
+  closer: { x: 54, ry: -12, rz: -3, ex: 0, from: 1 },
+  story: { x: 44, ry: 12, rz: 3, ex: 0, from: -1 },
+  timeline: { x: 56, ry: -10, rz: -2, ex: 0, from: 1 },
+  apart: { x: 45, ry: 0, rz: 0, ex: 1, from: -1, fill: 0.72 }, // smaller: the parts spread out
+  impact: { x: 52, ry: -8, rz: 6, ex: 0, from: 1 },
+};
+const isPhone = () => matchMedia('(max-width: 760px)').matches;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -90,6 +105,51 @@ function apply() {
   jacket.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateY(${cur.ry.toFixed(2)}deg) rotateZ(${cur.rz.toFixed(2)}deg)`;
   jacket.style.setProperty('--x', cur.ex.toFixed(3));
   jacket.classList.toggle('is-apart', cur.ex > 0.02);
+}
+
+// One phone frame: everything follows the scroll position directly (no easing), so the jacket stays locked to its space.
+function phoneFrame() {
+  const vw = innerWidth;
+  const vh = innerHeight;
+  const top0 = journey.getBoundingClientRect().top;
+  const H = jacket.offsetHeight;
+  const W = jacket.offsetWidth;
+  const n = slots.length;
+  const band = (k) => {
+    const r = slots[k].getBoundingClientRect();
+    return { y: r.top - top0 + r.height / 2, yc: r.top + r.height / 2, h: r.height };
+  };
+  // swings in while its space rises from the bottom of the screen to just below the middle ...
+  const enter = (b) => clamp((vh * 0.98 - b.yc) / (vh * 0.42));
+  // ... and swings out once its space has risen into the top quarter
+  const leave = (b) => clamp((vh * 0.24 - b.yc) / (vh * 0.3));
+  let i = 0;
+  let b = band(0);
+  while (i < n - 1) {
+    const next = band(i + 1);
+    if (leave(b) < 1 && enter(next) < 0.5) break;
+    i += 1;
+    b = next;
+  }
+  const p = PHONE[sections[i].dataset.key];
+  const e = i === 0 ? 1 : smooth(enter(b));
+  const l = i === n - 1 ? 0 : smooth(leave(b));
+  const out = i < n - 1 ? PHONE[sections[i + 1].dataset.key].from : 0;
+  const s = ((b.h * (p.fill || 1)) / H) * (0.8 + 0.2 * e) * (1 - 0.2 * l);
+  const side = (d) => vw / 2 + d * (vw / 2 + (W * s) / 2 + 30); // just off the screen on that side
+  let cx = (p.x / 100) * vw;
+  cx += (side(p.from) - cx) * (1 - e);
+  cx += (side(out) - cx) * l;
+  const ry = p.ry + p.from * 38 * (1 - e) - out * 38 * l;
+  const rz = p.rz - p.from * 7 * (1 - e) + out * 7 * l;
+  const ex = p.ex * e * (1 - l);
+  // the jacket scales around a point 40% down its box, so shift it to keep it centred on its space
+  const ty = b.y + 0.1 * H * (1 - s);
+  jacket.style.transform = `translate3d(${(cx - vw / 2).toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)}) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+  jacket.style.setProperty('--x', ex.toFixed(3));
+  jacket.classList.toggle('is-apart', ex > 0.02);
+  stage.style.perspectiveOrigin = `50% ${b.y.toFixed(0)}px`; // turn in 3D around the jacket, not the middle of the page
+  return i;
 }
 
 let activeIdx = -1;
@@ -141,8 +201,17 @@ function countUp() {
 /* ---------- Loop ---------- */
 let running = false;
 let last = 0;
+let wasPhone = false;
 function frame(now) {
   if (!running) return;
+  if (isPhone()) {
+    wasPhone = true;
+    setActive(phoneFrame());
+    if (first) { first = false; jacket.classList.add('is-ready'); }
+    requestAnimationFrame(frame);
+    return;
+  }
+  if (wasPhone) { wasPhone = false; first = true; stage.style.perspectiveOrigin = ''; }
   const { pose, active, lift: l } = target();
   lift = l; // follows the page exactly, no easing
   // same easing speed at any frame rate: about 12% of the way per 60 fps frame
