@@ -56,6 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Underline that draws on hover */
 .draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); padding-bottom: 3px; }
 .draw:hover, .draw:focus-visible, .draw[aria-current='page'] { background-size: 100% 1px; }
+.nav .draw[aria-current='page'], .header-cta[aria-current='page'] { background-image: linear-gradient(var(--pink), var(--pink)); background-size: 100% 2px; }
 
 /* ---------- Header ---------- */
 .site-header { padding: 0 var(--pad); }
@@ -101,7 +102,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: background-color .25s, transform .15s, box-shadow .25s;
 }
 .btn svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
-.btn:hover { background: #000; box-shadow: 0 8px 22px -10px rgba(0,0,0,.55); }
+.btn:hover { background: var(--pink); box-shadow: 0 10px 26px -10px rgba(214,36,110,.6); }
 .btn:hover svg { transform: translate(3px, -3px); }
 .btn:active { transform: translateY(1px) scale(.985); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -120,7 +121,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .swatch:hover span { transform: scale(1.08); }
 .swatch[aria-pressed='true'] span, .swatch[aria-checked='true'] span {
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ink);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--pink);
 }
 
 /* Live dot */
@@ -137,26 +138,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Home: the header sits over the first screen so the transformation fills it */
 .home .site-header { position: absolute; inset: 0 0 auto; z-index: 20; }
 
-/* ---------- 1. The transformation (pinned while you scroll) ---------- */
-.transform { position: relative; height: 340vh; height: 340svh; }
+/* ---------- 1. The transformation (pinned while you scroll; js/transform.js drives the variables) ---------- */
+.transform { position: relative; height: 520vh; height: 520svh; }
 .transform__pin {
+  --flood: 0;
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 56px);
   padding: var(--head) var(--pad) 84px;
 }
+/* the pink flood opens from the eye */
+.tflood {
+  position: absolute; inset: 0; background: var(--pink); z-index: 0;
+  clip-path: circle(calc(var(--f, 0) * 150vmax) at var(--fx, 50%) var(--fy, 40%));
+}
+.tsparkle { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
 .transform__word {
   position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%);
   display: grid; place-items: center; margin: 0; pointer-events: none;
   font-weight: 800; text-transform: uppercase; letter-spacing: -.05em; line-height: .8; white-space: nowrap;
-  font-size: clamp(60px, 15vw, 300px); color: transparent; -webkit-text-stroke: 1.2px rgba(26, 26, 24, .16);
+  font-size: clamp(60px, 17vw, 330px); color: transparent;
+  translate: calc(var(--px, 0) * -26px) calc(var(--py, 0) * -16px);
 }
-.transform__word span { grid-area: 1 / 1; transition: opacity .2s linear; }
-.transform__word-a { opacity: calc(1 - var(--w, 0)); }
-.transform__word-b { opacity: var(--w, 0); font-size: .82em; }
+.transform__word span { grid-area: 1 / 1; }
+.transform__word-a { opacity: calc(1 - var(--w, 0)); -webkit-text-stroke: 1.2px rgba(26, 26, 24, .16); }
+.transform__word-b { opacity: var(--w, 0); font-size: .7em; -webkit-text-stroke: 1.4px rgba(239, 238, 231, .55); }
 
-.transform__beats { display: grid; align-self: center; position: relative; z-index: 2; max-width: 34ch; }
-.beat { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .55s var(--ease); pointer-events: none; }
-.beat.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.transform__beats { display: grid; align-self: center; position: relative; z-index: 4; max-width: 34ch; }
+.beat { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity .5s ease, transform .6s var(--ease), filter .6s ease; pointer-events: none; }
+.beat.is-on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
 .beat p { margin: 0; }
 .beat__step { color: var(--ink-2); }
 .beat__title {
@@ -164,61 +174,116 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: clamp(30px, 3.5vw, 66px);
 }
 .beat__title .outline { font-weight: 400; color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
+.beat__title .pink-fill { color: var(--pink); -webkit-text-stroke: 0; font-weight: 800; }
+.beat[data-beat="3"] .beat__title > :not(.outline), .beat[data-beat="3"] .beat__title { color: var(--paper); }
 .beat__body { margin-top: 18px !important; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.55; color: var(--ink-2); max-width: 32ch; }
+.beat__cta { margin-top: 26px; }
+.btn--paper { background: var(--paper); color: var(--ink); }
+.btn--paper:hover { background: #fff; color: var(--ink); }
 
+/* text and furniture flip to paper once the pink flood is in */
+.transform__pin > :not(.tflood) { transition: color .4s ease; }
+.is-flooded .beat__step, .is-flooded .beat__body, .is-flooded .beat__title, .is-flooded .tnum__of, .is-flooded .tsteps,
+.is-flooded .tsteps li.is-done, .is-flooded .tsteps li.is-on { color: var(--paper); }
+.is-flooded .beat__title .outline, .is-flooded .tnum__n { -webkit-text-stroke-color: var(--paper); }
+.is-flooded .beat__step .pink { color: var(--paper); }
+.is-flooded .tbar { background: rgba(239, 238, 231, .35); }
+.is-flooded .tbar span { background: var(--paper); }
+
+/* the jacket: every layer shares the same 1100 × 1188 canvas */
 .tjacket {
-  --s: 0; --e: 0;
-  position: relative; z-index: 1; aspect-ratio: 1100 / 1188;
+  --c: 0; --s: 0; --d: 0; --e: 0; --h: 0;
+  position: relative; z-index: 2; aspect-ratio: 1100 / 1188;
   height: min(calc(100svh - var(--head) - 120px), 820px); max-width: 44vw;
 }
-.tjacket img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tjacket__base { filter: drop-shadow(0 28px 34px rgba(45, 40, 30, .22)); }
-.tjacket__sleeve { clip-path: inset(0 0 calc((1 - (.27 + .67 * var(--s))) * 100%) 0); }
-.tjacket__eye {
-  opacity: var(--e); transform-origin: 50.4% 37.4%;
-  transform: rotate(calc((1 - var(--e)) * -150deg)) scale(calc(.3 + .7 * var(--e)));
+.tjacket__zoom {
+  position: absolute; inset: 0; transform-origin: 50.4% 37.4%;
+  transform: scale(calc(1 - .5 * var(--h)));
+}
+.tl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tl--sketch { opacity: calc(1 - var(--h)); translate: calc(var(--px, 0) * 4px) calc(var(--py, 0) * 3px); }
+.tshadow {
+  position: absolute; left: 14%; right: 14%; top: 52%; height: 14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(45, 40, 30, .26), rgba(45, 40, 30, 0));
+  opacity: calc(var(--c) * (1 - var(--hx, 0)));
+}
+.tl--base {
+  clip-path: inset(0 0 calc((1 - (.04 + .64 * var(--c))) * 100%) 0);
+  opacity: calc(1 - var(--hx, 0));
+  translate: calc(var(--px, 0) * 4px) calc(var(--py, 0) * 3px);
+}
+/* the pink scan line that sweeps the sketch into colour */
+.tscan {
+  position: absolute; left: -8%; right: -8%; height: 2px; z-index: 1;
+  top: calc((.04 + .64 * var(--c)) * 100%);
+  background: linear-gradient(90deg, transparent, var(--pink) 18%, #ff7fb0 50%, var(--pink) 82%, transparent);
+  box-shadow: 0 0 18px 4px rgba(214, 36, 110, .45), 0 0 60px 10px rgba(214, 36, 110, .18);
+  opacity: var(--scan, 0);
+}
+/* sleeve fringe: drops in, then sways (left and right swing on their own) */
+.tl--sleeve {
+  opacity: calc(1 - var(--hx, 0));
+  transform-origin: 50% 30%;
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 7px);
+}
+.tl--sleeve-l { clip-path: inset(0 50% calc((1 - (.27 + .67 * var(--s))) * 100%) 0); transform: skewX(calc(var(--swl, 0) * 1deg)); transform-origin: 22% 32%; }
+.tl--sleeve-r { clip-path: inset(0 0 calc((1 - (.27 + .67 * var(--s))) * 100%) 50%); transform: skewX(calc(var(--swr, 0) * 1deg)); transform-origin: 78% 32%; }
+/* the pink stitch draws itself around the eye */
+.tstitch { overflow: visible; opacity: calc((1 - .8 * var(--e)) * (1 - var(--hx, 0))); translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 11px); }
+.tstitch__line { fill: none; stroke: var(--pink); stroke-width: 5; stroke-dasharray: 13 9; stroke-linecap: round; stroke-linejoin: round; }
+.tstitch__reveal { fill: none; stroke: #fff; stroke-width: 14; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--d)); }
+.tl--eye {
+  opacity: calc(var(--e) * (1 - var(--hx, 0))); transform-origin: 50.4% 37.4%;
+  transform: scale(calc(.96 + .04 * var(--e)));
+  translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 11px);
+}
+/* the finished jacket, worn: lined up with the layers, then the view pulls back */
+.tl--model {
+  position: absolute; left: -18%; top: -20.45%; width: 125.6%; height: 174.6%; max-width: none;
+  opacity: var(--hm, 0); visibility: hidden;
 }
 
-.tnum { justify-self: end; text-align: right; position: relative; z-index: 2; }
+.tnum { justify-self: end; text-align: right; position: relative; z-index: 4; }
 .tnum__n {
   display: block; font-weight: 400; line-height: .8; letter-spacing: -.05em;
   font-size: clamp(70px, 9vw, 180px); color: transparent; -webkit-text-stroke: 1.2px var(--ink);
 }
+.tnum__n.is-pink { -webkit-text-stroke-color: var(--pink); }
 .tnum__of { margin: 10px 0 0; }
 
 .tsteps {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; z-index: 2;
-  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; z-index: 4;
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr);
   font-size: 10.5px; letter-spacing: .18em; color: var(--mute);
 }
-.tsteps li { padding-bottom: 12px; transition: color .3s; }
-.tsteps li:not(:first-child) { text-align: center; }
+.tsteps li { padding-bottom: 12px; transition: color .3s; text-align: center; }
+.tsteps li:first-child { text-align: left; }
 .tsteps li:last-child { text-align: right; }
 .tsteps li.is-done, .tsteps li.is-on { color: var(--ink); }
 .tsteps li.is-on { font-weight: 600; }
-.tbar { position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; height: 1px; background: var(--rule); z-index: 2; }
+.tbar { position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; height: 1px; background: var(--rule); z-index: 4; }
 .tbar span { display: block; height: 2px; margin-top: -.5px; width: 100%; background: var(--pink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 
 .tcue {
-  position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 3;
+  position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 4;
   display: inline-flex; flex-direction: column; align-items: center; gap: 10px; min-height: 44px; color: var(--ink-2);
   transition: opacity .3s;
 }
-.tcue span { width: 1px; height: 30px; background: linear-gradient(var(--ink), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+.tcue span { width: 1px; height: 30px; background: linear-gradient(var(--pink), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
 .tcue.is-gone { opacity: 0; pointer-events: none; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-/* Reduced motion (or no JS): no pinning, the finished jacket and every step shown in order */
+/* Reduced motion (or no JS): no pinning; the finished jacket and every step, in order */
 .transform.is-static { height: auto; }
 .transform.is-static .transform__pin { position: relative; height: auto; min-height: 100svh; }
-.transform.is-static .tjacket { --s: 1; --e: 1; }
-.transform.is-static .transform__word { --w: 1; }
+.transform.is-static .tjacket { --c: 1; --s: 1; --d: 1; --e: 1; }
 .transform.is-static .transform__beats { display: grid; gap: 30px; }
-.transform.is-static .beat { grid-area: auto; opacity: 1; transform: none; }
+.transform.is-static .beat { grid-area: auto; opacity: 1; transform: none; filter: none; }
+.transform.is-static .beat[data-beat="3"] .beat__title { color: var(--ink); }
 .transform.is-static .beat__title { font-size: clamp(22px, 2vw, 34px); }
 .transform.is-static .beat__body { margin-top: 8px !important; }
-.transform.is-static .tcue, .transform.is-static .tnum { display: none; }
-.transform.is-static .tbar span { --p: 1; }
+.transform.is-static .btn--paper { background: var(--ink); color: var(--paper); }
+.transform.is-static .tcue, .transform.is-static .tnum, .transform.is-static .tsparkle, .transform.is-static .tsteps, .transform.is-static .tbar { display: none; }
 
 /* ---------- 2. The story ---------- */
 .story { padding: clamp(70px, 9vw, 160px) var(--pad) clamp(50px, 6vw, 100px); }
@@ -426,7 +491,7 @@ button.card__cta { min-height: 44px; margin-top: 0; text-align: left; }
 .denim-opts { display: flex; gap: 22px; flex-wrap: wrap; }
 .denim-opt { display: inline-flex; align-items: center; gap: 4px; padding-right: 8px; border-radius: 999px; cursor: pointer; }
 .denim-opt:hover .swatch span { transform: scale(1.08); }
-.denim-opt:has(input:checked) .swatch span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--ink); }
+.denim-opt:has(input:checked) .swatch span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--pink); }
 .denim-opt .opt__name { color: var(--ink-2); }
 .denim-opt:has(input:checked) .opt__name { color: var(--ink); font-weight: 600; }
 
@@ -543,15 +608,16 @@ dialog.order::backdrop { background: rgba(26, 26, 24, .45); }
 @media (max-width: 900px) {
   .transform__pin {
     grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; justify-items: center;
-    gap: 18px; padding-bottom: 76px;
+    gap: 14px; padding-bottom: 70px;
   }
-  .tjacket { order: -1; height: min(calc(100svh - var(--head) - 300px), 560px); max-width: 86vw; }
+  .tjacket { order: -1; height: min(calc(100svh - var(--head) - 310px), 560px); max-width: 86vw; }
   .transform__beats { justify-self: stretch; max-width: none; }
   .beat__title { font-size: clamp(26px, 7vw, 44px); margin-top: 8px !important; }
   .beat__body { margin-top: 10px !important; font-size: 15px; }
+  .beat__cta { margin-top: 14px; }
   .tnum { display: none; }
-  .transform__word { font-size: 24vw; }
-  .tsteps { bottom: 22px; font-size: 9.5px; letter-spacing: .1em; }
+  .transform__word { font-size: 30vw; }
+  .tsteps { bottom: 22px; font-size: 8.5px; letter-spacing: .06em; }
   .tbar { bottom: 22px; }
   .tcue { display: none; }
   .story__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
