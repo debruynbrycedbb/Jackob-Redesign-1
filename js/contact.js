@@ -1,6 +1,6 @@
 // Contact form: there is no mail server, so the message opens in the visitor's email app,
 // addressed to the studio, with their name, email and topic filled in.
-import { STUDIO_EMAIL } from './data.js?v=4';
+import { STUDIO_EMAIL } from './data.js?v=5';
 
 const form = document.querySelector('[data-message]');
 const msg = document.querySelector('[data-message-msg]');

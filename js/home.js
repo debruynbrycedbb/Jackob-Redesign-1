@@ -1,7 +1,7 @@
 // Landing page: decals travel past the jacket and land on its back one after another.
 // Pick a decal that has passed (or one that is coming) and it rolls back onto the jacket;
 // automatic cycling then stops until the play button is pressed again.
-import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion, loadInto } from './data.js?v=4';
+import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion, loadInto } from './data.js?v=5';
 
 const ORDER = [
   'eye-black', 'back-rainbow', 'eye-sea-green', 'sleeve-silver', 'eye-pink', 'back-blue',

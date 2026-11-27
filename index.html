@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jackob Buczynski · Hand-embellished denim jackets</title>
-  <meta name="description" content="Jackob Buczynski turns second-hand denim into one-of-one jackets, reworked by hand in Warsaw. Watch a jacket take shape, read the story, then pick a design and make it yours.">
+  <meta name="description" content="One-of-one denim jackets by Jackob Buczynski, reworked by hand in Warsaw from textiles that already had a life. Follow one jacket through the story, then pick a design and visit the boutique in Gràcia.">
   <link rel="canonical" href="https://debruynbrycedbb.github.io/Jackob-Redesign-1/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jackob Buczynski · Hand-embellished denim jackets">
@@ -16,9 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="preload" as="image" href="assets/img/jackets/blue-sketch.webp?v=4" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/jackets/blue.webp?v=4">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="preload" as="image" href="assets/img/jackets/grey.webp?v=5" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/decals/eye-pink.webp?v=5">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce');</script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -38,136 +39,152 @@
   </header>
 
   <main id="main">
-    <!-- 1. The transformation: sketch → colour → fringe → stitched eye → sequins → one of one → worn -->
-    <section class="transform" aria-labelledby="t-title" data-transform>
-      <div class="transform__pin" data-pin>
-        <div class="tflood" aria-hidden="true"></div>
-        <h1 class="visually-hidden" id="t-title">Jackob Buczynski: second-hand denim, transformed by hand into one-of-one jackets</h1>
-
-        <div class="transform__beats" aria-live="polite">
-          <div class="beat is-on" data-beat="0">
-            <p class="mono beat__step"><span class="pink">Second life</span> · First edition</p>
-            <p class="beat__title">Every piece <span class="outline">has a past.</span></p>
-            <p class="beat__body">It starts as second-hand denim, with a life already behind it.</p>
+    <!-- The journey: one jacket travels with you through the story (js/journey.js) -->
+    <div class="journey" data-journey>
+      <div class="jstage" aria-hidden="true">
+        <div class="jjacket" data-jjacket>
+          <span class="jshadow"></span>
+          <div class="jpart jpart--base"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt="" fetchpriority="high"></div>
+          <div class="jpart jpart--fringe"><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""></div>
+          <div class="jpart jpart--eye" data-eyes>
+            <img class="is-on" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt="">
+            <img class="" src="assets/img/decals/eye-sea-green.webp?v=5" width="1100" height="1188" alt="" loading="lazy">
+            <img class="" src="assets/img/decals/eye-silver.webp?v=5" width="1100" height="1188" alt="" loading="lazy">
+            <img class="" src="assets/img/decals/eye-black.webp?v=5" width="1100" height="1188" alt="" loading="lazy">
           </div>
-          <div class="beat" data-beat="1">
-            <p class="mono beat__step"><span class="pink">02</span> · Fringe</p>
-            <p class="beat__title">Cut, layered, <span class="outline">stitched <span class="pink-fill">by hand.</span></span></p>
-            <p class="beat__body">Fringe goes on along the sleeves, strip by strip, in the Warsaw atelier.</p>
-          </div>
-          <div class="beat" data-beat="2">
-            <p class="mono beat__step"><span class="pink">03</span> · Eye</p>
-            <p class="beat__title">Embellished, <span class="outline">sequin by sequin.</span></p>
-            <p class="beat__body">An eye appliqué opens across the back. The design follows the fabric, so no two come out the same.</p>
-          </div>
-          <div class="beat" data-beat="3">
-            <p class="mono beat__step">04 · One of one</p>
-            <p class="beat__title">One of one. <span class="outline">Found nowhere else.</span></p>
-            <p class="beat__body">Made once, by hand. There is no second.</p>
-          </div>
-          <div class="beat" data-beat="4">
-            <p class="mono beat__step">05 · Yours</p>
-            <p class="beat__title">Yours. <span class="outline">No one else's.</span></p>
-            <p class="beat__body">Pick the denim, the back and the sleeves. Made to order in Warsaw.</p>
-            <a class="btn btn--paper beat__cta" href="design.html?denim=blue&amp;back=eye-silver&amp;sleeve=sleeve-silver">Make it yours
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
-            </a>
-          </div>
+          <div class="jcall jcall--1"><span class="jcall__n">1</span><span class="jcall__line"></span><span class="jcall__t mono">Reworked denim</span></div>
+          <div class="jcall jcall--2"><span class="jcall__n">2</span><span class="jcall__line"></span><span class="jcall__t mono">The handmade eye</span></div>
+          <div class="jcall jcall--3"><span class="jcall__n">3</span><span class="jcall__line"></span><span class="jcall__t mono">The fringe</span></div>
         </div>
-
-        <div class="tjacket" role="img" aria-label="A pencil sketch of a blue denim jacket that fills with colour, gains a silver sleeve fringe and a silver sequinned eye stitched in pink, then appears worn by a model" data-tjacket>
-          <div class="tjacket__zoom" data-zoom>
-            <p class="transform__word" aria-hidden="true">
-              <span class="transform__word-a">Past</span>
-              <span class="transform__word-b">One of one</span>
-            </p>
-            <span class="tshadow" aria-hidden="true"></span>
-            <img class="tl tl--sketch" src="assets/img/jackets/blue-sketch.webp?v=4" width="1100" height="1188" alt="" fetchpriority="high">
-            <img class="tl tl--base" src="assets/img/jackets/blue.webp?v=4" width="1100" height="1188" alt="">
-            <span class="tscan" aria-hidden="true"></span>
-            <img class="tl tl--sleeve tl--sleeve-l" src="assets/img/decals/sleeve-silver.webp?v=4" width="1100" height="1188" alt="">
-            <img class="tl tl--sleeve tl--sleeve-r" src="assets/img/decals/sleeve-silver.webp?v=4" width="1100" height="1188" alt="">
-            <svg class="tl tstitch" viewBox="0 0 1100 1188" aria-hidden="true">
-              <defs>
-                <mask id="stitch-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1188">
-                  <path class="tstitch__reveal" pathLength="1" d="M774 444 L754 451 L776 460 L759 466 L745 471 L787 485 L777 492 L758 495 L726 493 L781 518 L767 522 L744 521 L730 522 L752 541 L765 556 L748 556 L717 546 L742 571 L762 595 L747 595 L724 587 L728 601 L766 649 L721 617 L738 648 L759 688 L702 633 L678 614 L705 668 L712 697 L676 656 L656 635 L667 674 L661 684 L638 652 L641 681 L640 707 L619 671 L610 667 L616 736 L606 740 L592 714 L579 679 L569 650 L563 688 L554 676 L547 646 L534 732 L528 691 L525 650 L506 716 L503 687 L501 660 L499 638 L474 692 L464 692 L467 659 L439 704 L439 682 L439 662 L441 640 L429 644 L401 671 L409 645 L381 667 L374 659 L387 630 L390 614 L395 599 L406 578 L337 627 L345 608 L365 582 L375 565 L344 576 L352 561 L367 544 L371 534 L357 532 L334 533 L363 514 L383 500 L356 501 L343 497 L361 485 L389 473 L380 469 L355 465 L377 457 L355 451 L326 444 L359 437 L383 432 L354 423 L321 411 L355 409 L347 400 L356 395 L378 394 L341 375 L353 371 L373 371 L341 349 L351 345 L371 347 L385 346 L383 337 L341 300 L334 284 L375 304 L383 300 L363 272 L330 228 L354 237 L391 263 L398 257 L354 187 L391 219 L413 235 L387 176 L400 178 L425 201 L427 184 L444 196 L461 213 L478 234 L490 246 L470 148 L490 186 L506 217 L519 241 L513 153 L527 182 L538 215 L546 194 L554 174 L562 228 L573 173 L580 202 L585 224 L603 169 L608 192 L626 157 L628 187 L631 208 L634 226 L665 170 L674 176 L667 212 L671 225 L703 186 L690 227 L692 240 L720 216 L695 265 L741 222 L730 250 L716 277 L717 287 L727 289 L744 285 L725 311 L737 311 L717 335 L756 318 L761 325 L724 354 L716 365 L713 374 L740 369 L703 390 L714 392 L722 396 L745 397 L750 403 L740 412 L774 413 L763 422 L792 428 L786 436 Z"/>
-                  <path class="tstitch__reveal" pathLength="1" d="M472 447 Q545 385 628 428 Q560 500 472 447 Z"/>
-                </mask>
-              </defs>
-              <g mask="url(#stitch-draw)">
-                <path class="tstitch__line" d="M774 444 L754 451 L776 460 L759 466 L745 471 L787 485 L777 492 L758 495 L726 493 L781 518 L767 522 L744 521 L730 522 L752 541 L765 556 L748 556 L717 546 L742 571 L762 595 L747 595 L724 587 L728 601 L766 649 L721 617 L738 648 L759 688 L702 633 L678 614 L705 668 L712 697 L676 656 L656 635 L667 674 L661 684 L638 652 L641 681 L640 707 L619 671 L610 667 L616 736 L606 740 L592 714 L579 679 L569 650 L563 688 L554 676 L547 646 L534 732 L528 691 L525 650 L506 716 L503 687 L501 660 L499 638 L474 692 L464 692 L467 659 L439 704 L439 682 L439 662 L441 640 L429 644 L401 671 L409 645 L381 667 L374 659 L387 630 L390 614 L395 599 L406 578 L337 627 L345 608 L365 582 L375 565 L344 576 L352 561 L367 544 L371 534 L357 532 L334 533 L363 514 L383 500 L356 501 L343 497 L361 485 L389 473 L380 469 L355 465 L377 457 L355 451 L326 444 L359 437 L383 432 L354 423 L321 411 L355 409 L347 400 L356 395 L378 394 L341 375 L353 371 L373 371 L341 349 L351 345 L371 347 L385 346 L383 337 L341 300 L334 284 L375 304 L383 300 L363 272 L330 228 L354 237 L391 263 L398 257 L354 187 L391 219 L413 235 L387 176 L400 178 L425 201 L427 184 L444 196 L461 213 L478 234 L490 246 L470 148 L490 186 L506 217 L519 241 L513 153 L527 182 L538 215 L546 194 L554 174 L562 228 L573 173 L580 202 L585 224 L603 169 L608 192 L626 157 L628 187 L631 208 L634 226 L665 170 L674 176 L667 212 L671 225 L703 186 L690 227 L692 240 L720 216 L695 265 L741 222 L730 250 L716 277 L717 287 L727 289 L744 285 L725 311 L737 311 L717 335 L756 318 L761 325 L724 354 L716 365 L713 374 L740 369 L703 390 L714 392 L722 396 L745 397 L750 403 L740 412 L774 413 L763 422 L792 428 L786 436 Z"/>
-                <path class="tstitch__line" d="M472 447 Q545 385 628 428 Q560 500 472 447 Z"/>
-              </g>
-            </svg>
-            <img class="tl tl--eye" src="assets/img/decals/eye-silver.webp?v=4" width="1100" height="1188" alt="" data-eye-src>
-            <img class="tl--model" src="assets/img/photos/model-blue-silver.webp?v=4" width="820" height="1230" alt="" loading="lazy" decoding="async">
-          </div>
-        </div>
-
-        <canvas class="tsparkle" aria-hidden="true" data-sparkle></canvas>
-
-        <div class="tnum" aria-hidden="true">
-          <span class="tnum__n" data-tnum>01</span>
-          <p class="mono tnum__of">of 05</p>
-        </div>
-
-        <ol class="tsteps mono" aria-label="Steps">
-          <li data-step="0">The past</li>
-          <li data-step="1">Fringe</li>
-          <li data-step="2">Eye</li>
-          <li data-step="3">One of one</li>
-          <li data-step="4">Yours</li>
-        </ol>
-        <div class="tbar" aria-hidden="true"><span data-tbar></span></div>
-
-        <a class="tcue mono" href="#story" data-tcue>Scroll to begin<span aria-hidden="true"></span></a>
       </div>
-    </section>
 
-    <!-- 2. The story, in four pieces -->
-    <section class="story" id="story" aria-labelledby="story-title">
-      <div class="story__head">
-        <p class="mono">The story so far</p>
-        <h2 class="display" id="story-title">Made by <span class="outline">Jackob</span></h2>
-      </div>
-      <ol class="story__list">
-        <li class="piece">
-          <figure class="piece__photo"><img src="assets/img/photos/jackob-fringe-jacket.webp?v=4" width="900" height="1349" alt="Jackob Buczynski holding up a denim jacket with a long multicolour fabric fringe" loading="lazy" decoding="async"></figure>
-          <p class="piece__tag mono"><span class="pink">2017</span> · The first piece</p>
-          <h3 class="piece__title">It started with a fringed jacket.</h3>
-          <p class="piece__body">His grandmother was a seamstress; before fashion he was a competitive swimmer. His first piece was a <span class="pink">fringed festival jacket</span>. In 2017 he founded the label.</p>
-        </li>
-        <li class="piece">
-          <figure class="piece__photo"><img src="assets/img/photos/jackob-textiles.webp?v=4" width="900" height="1350" alt="Jackob Buczynski sitting on a pile of white textile sacks on a city pavement" loading="lazy" decoding="async"></figure>
-          <p class="piece__tag mono"><span class="pink">Second life</span> · The material</p>
-          <h3 class="piece__title">Nothing starts new.</h3>
-          <p class="piece__body">Every piece begins as a textile that <span class="pink">already had a life</span>. Embroidery and wear marks stay on show, so each one carries its own story.</p>
-        </li>
-        <li class="piece">
-          <figure class="piece__photo piece__photo--wide"><img src="assets/img/photos/runway-lineup.webp?v=4" width="1400" height="913" alt="A group of models in patchwork and floral pieces posing together in a white studio" loading="lazy" decoding="async"></figure>
-          <p class="piece__tag mono"><span class="pink">2026</span> · Recycle the Runway</p>
-          <h3 class="piece__title">From the atelier to the runway.</h3>
-          <p class="piece__body">Shows at fashion weeks, and laureate of <span class="pink">Visa Young Creators: Recycle the Runway 2026</span> by the Global Fashion Agenda.</p>
-        </li>
-        <li class="piece">
-          <figure class="piece__photo"><img src="assets/img/photos/jackob-fringe-canopy.webp?v=4" width="720" height="1078" alt="Jackob Buczynski under a canopy of colourful fabric strips, with rails of clothes behind him" loading="lazy" decoding="async"></figure>
-          <p class="piece__tag mono"><span class="pink">Today</span> · Warsaw &amp; Barcelona</p>
-          <h3 class="piece__title">From Warsaw to Gràcia.</h3>
-          <p class="piece__body">Every jacket is made in the Warsaw atelier. Since June 2026 the label also has a boutique in Gràcia, Barcelona.</p>
-        </li>
-      </ol>
-      <p class="story__more"><a class="mono draw" href="about.html">Read the full story →</a></p>
-    </section>
+      <nav class="jdots" aria-label="Story sections" data-jdots>
+        <a href="#one-of-one" data-dot="one-of-one"><span>One of one</span></a>
+        <a href="#look-closer" data-dot="look-closer"><span>Look closer</span></a>
+        <a href="#our-story" data-dot="our-story"><span>Our story</span></a>
+        <a href="#no-shortcuts" data-dot="no-shortcuts"><span>No shortcuts</span></a>
+        <a href="#take-it-apart" data-dot="take-it-apart"><span>Take it apart</span></a>
+        <a href="#since-2017" data-dot="since-2017"><span>Since 2017</span></a>
+      </nav>
 
-    <!-- 3. The line to remember -->
-    <section class="manifesto" aria-label="What the label stands for">
-      <p class="display">We don't throw away. <span class="pink">We transform.</span></p>
-    </section>
+      <!-- 0. One of one -->
+      <section class="jsec jhero" id="one-of-one" data-key="hero" aria-labelledby="hero-title">
+        <p class="jhero__eyebrow mono"><span class="pink">Designer upcycling</span> · Warsaw &amp; Gràcia</p>
+        <h1 class="jhero__title" id="hero-title"><span class="jhero__one">One</span> <span class="jhero__ofone">of one</span></h1>
+        <p class="jhero__tag">The only one in the world. <span class="pink">Yours.</span></p>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+        <a class="jcue mono" href="#look-closer">Scroll<span aria-hidden="true"></span></a>
+      </section>
+
+      <!-- 1. Look closer -->
+      <section class="jsec jcloser" id="look-closer" data-key="closer" aria-labelledby="closer-title">
+        <div class="jtext">
+          <p class="mono jkicker"><span class="pink">01</span> · The design</p>
+          <h2 class="jtitle" id="closer-title">Look <span class="outline">closer.</span></h2>
+          <p class="jbody">Every jacket starts as denim that already had a life. The eye and the fringe are made by hand in the Warsaw atelier, and the design follows the fabric, so no two pieces turn out the same.</p>
+          <div class="jmath">
+            <dl class="jmath__parts">
+              <div><dt>3</dt><dd class="mono">Denims</dd></div>
+              <div><dt>9</dt><dd class="mono">Backs</dd></div>
+              <div><dt>4</dt><dd class="mono">Sleeve fringes</dd></div>
+            </dl>
+            <p class="jmath__total"><span class="pink">87</span> ways to make yours</p>
+          </div>
+          <div class="jpiece">
+            <p class="mono">This piece</p>
+            <p class="jpiece__name" data-piece-name>Grey denim · Pink eye</p>
+            <div class="jpiece__eyes" role="group" aria-label="Try another eye colour" data-eye-dots>
+              <button type="button" class="eyedot" style="--c:#e6a4c4" data-eye="eye-pink" aria-pressed="true" aria-label="Pink eye"><span></span></button>
+              <button type="button" class="eyedot" style="--c:#c8662d" data-eye="eye-sea-green" aria-pressed="false" aria-label="Sea green eye"><span></span></button>
+              <button type="button" class="eyedot" style="--c:#c9ccd2" data-eye="eye-silver" aria-pressed="false" aria-label="Silver eye"><span></span></button>
+              <button type="button" class="eyedot" style="--c:#2a2a2a" data-eye="eye-black" aria-pressed="false" aria-label="Black eye"><span></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+      </section>
+
+      <!-- 2. Our story -->
+      <section class="jsec jstory" id="our-story" data-key="story" aria-labelledby="story-title">
+        <figure class="jstory__photo">
+          <img src="assets/img/photos/jackob-fringe-jacket.webp?v=5" width="900" height="1349" alt="Jackob Buczynski holding up a denim jacket with a long multicolour fabric fringe" loading="lazy" decoding="async">
+          <figcaption class="mono">Jackob Buczynski</figcaption>
+        </figure>
+        <div class="jtext">
+          <p class="mono jkicker"><span class="pink">02</span> · Our story</p>
+          <h2 class="jtitle" id="story-title">It started with a <span class="outline">fringed jacket.</span></h2>
+          <p class="jbody">Jackob's grandmother was a seamstress. Before fashion, he was a competitive swimmer. His first piece was a fringed festival jacket, and in 2017 he founded the label in Warsaw.</p>
+          <p class="jpromise"><span class="mono">The promise</span>We don't throw away. <span class="pink">We transform.</span></p>
+        </div>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+      </section>
+
+      <!-- 3. No shortcuts -->
+      <section class="jsec jtime" id="no-shortcuts" data-key="timeline" aria-labelledby="time-title">
+        <div class="jtext">
+          <p class="mono jkicker"><span class="pink">03</span> · From Warsaw to Gràcia</p>
+          <h2 class="jtitle" id="time-title">No <span class="outline">shortcuts.</span></h2>
+          <ol class="jline">
+            <li><p class="jline__k">2017</p><p>The label is founded in Warsaw. Every piece starts as a textile that already had a life.</p></li>
+            <li><p class="jline__k">Wtórpol</p><p>A partnership with Wtórpol, a textile sorter, for the material.</p></li>
+            <li><p class="jline__k">Runways</p><p>Shows at fashion weeks, and a mentor in the REFASHIONED project.</p></li>
+            <li><p class="jline__k">2026</p><p>Laureate of Visa Young Creators: Recycle the Runway, by the Global Fashion Agenda.</p></li>
+            <li class="is-now"><p class="jline__k">2026 · Gràcia</p><p>The boutique opens in Barcelona, Carrer de Sant Joaquim 3.</p></li>
+          </ol>
+        </div>
+        <aside class="jothers" aria-labelledby="others-title">
+          <p class="mono" id="others-title">Other one-of-ones</p>
+          <a class="jothers__card" href="collection.html">
+            <span class="jothers__img"><img src="assets/img/sm/jackets/light-blue.webp?v=5" width="600" height="648" alt="" loading="lazy"><img src="assets/img/sm/decals/eye-pink.webp?v=5" width="600" height="648" alt="" loading="lazy"></span>
+            <span class="mono">Light blue · Pink eye</span>
+          </a>
+          <a class="jothers__card" href="collection.html">
+            <span class="jothers__img"><img src="assets/img/sm/jackets/blue.webp?v=5" width="600" height="648" alt="" loading="lazy"><img src="assets/img/sm/decals/back-rainbow.webp?v=5" width="600" height="648" alt="" loading="lazy"></span>
+            <span class="mono">Blue · Rainbow fringe</span>
+          </a>
+          <a class="mono draw jothers__all" href="collection.html">See the collection →</a>
+        </aside>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+      </section>
+
+      <!-- 4. Take it apart -->
+      <section class="jsec japart" id="take-it-apart" data-key="apart" aria-labelledby="apart-title">
+        <div class="jtext">
+          <p class="mono jkicker"><span class="pink">04</span> · The atelier</p>
+          <h2 class="jtitle" id="apart-title">Take it <span class="outline">apart.</span></h2>
+          <p class="jbody">Every piece is three layers of transformation, each one made by hand.</p>
+          <ol class="jlayers">
+            <li><span class="jlayers__n">1</span><div><p class="jlayers__t">Reworked denim</p><p>A jacket that already had a life becomes the base.</p></div></li>
+            <li><span class="jlayers__n">2</span><div><p class="jlayers__t">The handmade eye</p><p>A sequinned eye appliqué that opens across the back.</p></div></li>
+            <li><span class="jlayers__n">3</span><div><p class="jlayers__t">The fringe</p><p>Strips of fabric along the sleeves: the signature since the very first jacket.</p></div></li>
+          </ol>
+          <a class="btn" href="design.html?denim=grey&amp;back=eye-pink&amp;sleeve=sleeve-silver">Design yours
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+          </a>
+        </div>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+      </section>
+
+      <!-- 5. Since 2017 (the one pink section) -->
+      <section class="jsec jimpact" id="since-2017" data-key="impact" aria-labelledby="impact-title">
+        <div class="jtext">
+          <p class="mono jkicker">05 · Since 2017</p>
+          <h2 class="jtitle" id="impact-title">Textiles with a past. <span class="outline">Fashion with a future.</span></h2>
+          <dl class="jstats" data-stats>
+            <div><dt><span data-count-to="5475" data-format="kg">+5,475</span> kg</dt><dd>of clothes given a second life</dd></div>
+            <div><dt><span data-count-to="55">55</span>M litres</dt><dd>of water saved, about 22 Olympic pools · 75% saving</dd></div>
+            <div><dt><span data-count-to="147">147</span> t CO₂</dt><dd>less, the yearly emissions of about 32 cars · 80% saving</dd></div>
+          </dl>
+          <p class="mono jsource">Figures since 2017, as published by the brand. [Calculation method to be added]</p>
+        </div>
+        <div class="jstatic" aria-hidden="true"><img class="" src="assets/img/jackets/grey.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/sleeve-silver.webp?v=5" width="1100" height="1188" alt=""><img class="" src="assets/img/decals/eye-pink.webp?v=5" width="1100" height="1188" alt=""></div>
+      </section>
+    </div>
 
     <!-- 4. Pick yours: the decal carousel -->
     <section class="showroom" aria-labelledby="showroom-title" data-showroom>
       <div class="hero">
-        <p class="hero__eyebrow mono"><span class="pink">One of a kind</span> · Made by hand</p>
+        <p class="hero__eyebrow mono"><span class="pink">Pick yours</span> · 13 designs, made by hand</p>
         <div class="hero__title">
           <h2 class="display" id="showroom-title"><span class="line">Jackob</span> <span class="line outline">Buczynski</span></h2>
           <p class="hero__count mono" aria-live="off"><span data-count>03</span> / <span data-total>13</span></p>
@@ -208,6 +225,30 @@
         </div>
       </div>
     </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit__text">
+        <p class="mono jkicker"><span class="pink">Visit</span> · Barcelona</p>
+        <h2 class="jtitle" id="visit-title">Come and see it <span class="outline">in Gràcia.</span></h2>
+        <p class="jbody">The boutique with the pink floor. Try the pieces on and see the work up close.</p>
+        <dl class="visit__facts">
+          <div><dt class="mono">Address</dt><dd>Carrer de Sant Joaquim 3<br>08012 Barcelona</dd></div>
+          <div><dt class="mono">Opening hours</dt><dd>Wed–Sun<br>15:00–20:00</dd></div>
+        </dl>
+        <div class="visit__actions">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Sant+Joaquim+3%2C+08012+Barcelona" rel="noopener" target="_blank">Get directions<span class="visually-hidden"> (opens in a new tab)</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/jackobbuczynskigarage/" rel="noopener" target="_blank">@jackobbuczynskigarage<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <figure class="visit__photo"><img src="assets/img/photos/jackob-fringe-canopy.webp?v=5" width="720" height="1078" alt="Jackob Buczynski under a canopy of colourful fabric strips, with rails of clothes behind him" loading="lazy" decoding="async"></figure>
+    </section>
+
+    <section class="closing" aria-label="Closing">
+      <p class="closing__line">Wear something <span class="pink">nobody else owns.</span></p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -217,7 +258,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/transform.js?v=4"></script>
-  <script type="module" src="js/home.js?v=4"></script>
+  <script type="module" src="js/journey.js?v=5"></script>
+  <script type="module" src="js/home.js?v=5"></script>
 </body>
 </html>
