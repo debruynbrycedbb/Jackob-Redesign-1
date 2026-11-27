@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jackob Buczynski · Hand-embellished denim jackets</title>
-  <meta name="description" content="One-of-a-kind denim jackets reworked by hand by Jackob Buczynski. Watch the eye appliqués and fringes cycle across the jacket, pick one to try it on, then design your own.">
+  <meta name="description" content="Jackob Buczynski turns ordinary second-hand denim into one-of-one jackets, reworked by hand in Warsaw. Watch a jacket transform, read the story, then pick a design and make it yours.">
   <link rel="canonical" href="https://debruynbrycedbb.github.io/Jackob-Redesign-1/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jackob Buczynski · Hand-embellished denim jackets">
-  <meta property="og:description" content="Pick an eye appliqué or a fringe and try it on the jacket. Then design your own.">
+  <meta property="og:description" content="An ordinary denim jacket, transformed by hand into a piece found nowhere else.">
   <meta property="og:image" content="https://debruynbrycedbb.github.io/Jackob-Redesign-1/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#efeee7">
@@ -16,9 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="preload" as="image" href="assets/img/jackets/grey.webp?v=2" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/decals/eye-sea-green.webp?v=2">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="preload" as="image" href="assets/img/jackets/light-blue.webp?v=3" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,47 +36,146 @@
     </div>
   </header>
 
-  <main id="main" class="hero">
-    <p class="hero__eyebrow mono">One of a kind · Made by hand</p>
-    <div class="hero__title">
-      <h1 class="display"><span class="line">Jackob</span> <span class="line outline">Buczynski</span></h1>
-      <p class="hero__count mono" aria-live="off"><span data-count>03</span> / <span data-total>13</span></p>
-    </div>
+  <main id="main">
+    <!-- 1. An ordinary jacket, transformed as you scroll -->
+    <section class="transform" aria-labelledby="t-title" data-transform>
+      <div class="transform__pin">
+        <h1 class="visually-hidden" id="t-title">Jackob Buczynski: ordinary denim jackets, transformed by hand into one-of-one pieces</h1>
+        <div class="transform__beats" aria-live="polite">
+          <div class="beat is-on" data-beat="0">
+            <p class="mono beat__step">01 · Before</p>
+            <p class="beat__title">An ordinary <span class="outline">jacket.</span></p>
+            <p class="beat__body">Second-hand denim. Worn, washed, one of millions like it.</p>
+          </div>
+          <div class="beat" data-beat="1">
+            <p class="mono beat__step">02 · Fringe</p>
+            <p class="beat__title">Cut, layered, <span class="outline">stitched by hand.</span></p>
+            <p class="beat__body">Fringe goes on along the sleeves, strip by strip, in the Warsaw atelier.</p>
+          </div>
+          <div class="beat" data-beat="2">
+            <p class="mono beat__step">03 · Eye</p>
+            <p class="beat__title">Embellished, <span class="outline">sequin by sequin.</span></p>
+            <p class="beat__body">An eye appliqué opens across the back. The design follows the fabric, so no two come out the same.</p>
+          </div>
+          <div class="beat" data-beat="3">
+            <p class="mono beat__step">04 · After</p>
+            <p class="beat__title"><span class="pink">Transformed.</span> <span class="outline">Found nowhere else.</span></p>
+            <p class="beat__body">The same jacket, now a piece that exists once.</p>
+          </div>
+        </div>
 
-    <section class="stage" aria-label="Jacket designs" data-stage>
-      <div class="jacket" data-jacket>
-        <div class="jacket__base" data-bases></div>
-        <!-- decals are added by js/home.js -->
+        <div class="tjacket" role="img" aria-label="A plain light blue denim jacket that gains a silver sleeve fringe and a pink sequinned eye on the back" data-tjacket>
+          <p class="transform__word" aria-hidden="true">
+            <span class="transform__word-a">Ordinary</span>
+            <span class="transform__word-b">One of one</span>
+          </p>
+          <img class="tjacket__base" src="assets/img/jackets/light-blue.webp?v=3" width="1100" height="1188" alt="" fetchpriority="high">
+          <img class="tjacket__sleeve" src="assets/img/decals/sleeve-silver.webp?v=3" width="1100" height="1188" alt="">
+          <img class="tjacket__eye" src="assets/img/decals/eye-pink.webp?v=3" width="1100" height="1188" alt="">
+        </div>
+
+        <div class="tnum" aria-hidden="true">
+          <span class="tnum__n" data-tnum>01</span>
+          <p class="mono tnum__of">of 04</p>
+        </div>
+
+        <ol class="tsteps mono" aria-label="Steps">
+          <li data-step="0">Ordinary</li>
+          <li data-step="1">Fringe</li>
+          <li data-step="2">Eye</li>
+          <li data-step="3">One of one</li>
+        </ol>
+        <div class="tbar" aria-hidden="true"><span data-tbar></span></div>
+
+        <a class="tcue mono" href="#story" data-tcue>Scroll to transform<span aria-hidden="true"></span></a>
       </div>
     </section>
 
-    <p class="hero__name" aria-live="polite" data-name>
-      <span class="label" data-name-title>Sea Green Eye</span>
-      <span class="mono" data-name-kind>Hand embellished</span>
-    </p>
-  </main>
+    <!-- 2. The story, in four pieces -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story__head">
+        <p class="mono">The story so far</p>
+        <h2 class="display" id="story-title">Made by <span class="outline">Jackob</span></h2>
+      </div>
+      <ol class="story__list">
+        <li class="piece">
+          <figure class="piece__photo"><img src="assets/img/photos/jackob-fringe-jacket.webp?v=3" width="900" height="1349" alt="Jackob Buczynski holding up a denim jacket with a long multicolour fabric fringe" loading="lazy" decoding="async"></figure>
+          <p class="piece__tag mono"><span class="pink">2017</span> · The first piece</p>
+          <h3 class="piece__title">It started with a fringed jacket.</h3>
+          <p class="piece__body">His grandmother was a seamstress; before fashion he was a competitive swimmer. His first piece was a fringed festival jacket. In 2017 he founded the label.</p>
+        </li>
+        <li class="piece">
+          <figure class="piece__photo"><img src="assets/img/photos/jackob-textiles.webp?v=3" width="900" height="1350" alt="Jackob Buczynski sitting on a pile of white textile sacks on a city pavement" loading="lazy" decoding="async"></figure>
+          <p class="piece__tag mono"><span class="pink">Second life</span> · The material</p>
+          <h3 class="piece__title">Nothing starts new.</h3>
+          <p class="piece__body">Every piece begins as a textile that already had a life. Embroidery and wear marks stay on show, so each one carries its own story.</p>
+        </li>
+        <li class="piece">
+          <figure class="piece__photo piece__photo--wide"><img src="assets/img/photos/runway-lineup.webp?v=3" width="1400" height="913" alt="A group of models in patchwork and floral pieces posing together in a white studio" loading="lazy" decoding="async"></figure>
+          <p class="piece__tag mono"><span class="pink">2026</span> · Recycle the Runway</p>
+          <h3 class="piece__title">From the atelier to the runway.</h3>
+          <p class="piece__body">Shows at fashion weeks, and laureate of Visa Young Creators: Recycle the Runway 2026 by the Global Fashion Agenda.</p>
+        </li>
+        <li class="piece">
+          <figure class="piece__photo"><img src="assets/img/photos/jackob-fringe-canopy.webp?v=3" width="720" height="1078" alt="Jackob Buczynski under a canopy of colourful fabric strips, with rails of clothes behind him" loading="lazy" decoding="async"></figure>
+          <p class="piece__tag mono"><span class="pink">Today</span> · Warsaw &amp; Barcelona</p>
+          <h3 class="piece__title">From Warsaw to Gràcia.</h3>
+          <p class="piece__body">Every jacket is made in the Warsaw atelier. Since June 2026 the label also has a boutique in Gràcia, Barcelona.</p>
+        </li>
+      </ol>
+      <p class="story__more"><a class="mono draw" href="about.html">Read the full story →</a></p>
+    </section>
 
-  <div class="controls">
-    <div class="controls__inner">
-      <div class="controls__left">
-        <button class="cycle mono is-playing" type="button" aria-pressed="false" data-cycle>
-          <span class="dot" aria-hidden="true"></span>
-          <span class="cycle__text" data-cycle-text>Designs cycle automatically</span>
-        </button>
-        <span class="mono sep hint" aria-hidden="true">·</span>
-        <span class="mono hint">Pick one to try it on</span>
+    <!-- 3. The line to remember -->
+    <section class="manifesto" aria-label="What the label stands for">
+      <p class="display">We don't throw away. <span class="pink">We transform.</span></p>
+    </section>
+
+    <!-- 4. Pick yours: the decal carousel -->
+    <section class="showroom" aria-labelledby="showroom-title" data-showroom>
+      <div class="hero">
+        <p class="hero__eyebrow mono">One of a kind · Made by hand</p>
+        <div class="hero__title">
+          <h2 class="display" id="showroom-title"><span class="line">Jackob</span> <span class="line outline">Buczynski</span></h2>
+          <p class="hero__count mono" aria-live="off"><span data-count>03</span> / <span data-total>13</span></p>
+        </div>
+
+        <div class="stage" role="group" aria-label="Jacket designs" data-stage>
+          <div class="jacket" data-jacket>
+            <div class="jacket__base" data-bases></div>
+            <!-- decals are added by js/home.js -->
+          </div>
+        </div>
+
+        <p class="hero__name" aria-live="polite" data-name>
+          <span class="label" data-name-title>Sea Green Eye</span>
+          <span class="mono" data-name-kind>Hand embellished</span>
+        </p>
       </div>
-      <div class="controls__cta">
-        <a class="btn" href="design.html" data-make>Make it yours
-          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
-        </a>
+
+      <div class="controls">
+        <div class="controls__inner">
+          <div class="controls__left">
+            <button class="cycle mono is-playing" type="button" aria-pressed="false" data-cycle>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="cycle__text" data-cycle-text>Designs cycle automatically</span>
+            </button>
+            <span class="mono sep hint" aria-hidden="true">·</span>
+            <span class="mono hint">Pick one to try it on</span>
+          </div>
+          <div class="controls__cta">
+            <a class="btn" href="design.html" data-make>Make it yours
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9"/></svg>
+            </a>
+          </div>
+          <div class="controls__right" role="group" aria-label="Denim colour">
+            <span class="mono">Denim</span>
+            <div class="swatches" data-swatches></div>
+          </div>
+        </div>
       </div>
-      <div class="controls__right" role="group" aria-label="Denim colour">
-        <span class="mono">Denim</span>
-        <div class="swatches" data-swatches></div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
@@ -86,6 +184,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/home.js?v=2"></script>
+  <script type="module" src="js/transform.js?v=3"></script>
+  <script type="module" src="js/home.js?v=3"></script>
 </body>
 </html>

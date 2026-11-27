@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,19 +38,16 @@
   <main id="main">
     <div class="page-head page-head--row">
       <div>
-        <p class="mono">Upcycling label · Since 2017</p>
+        <p class="mono">Upcycling label · Since <span class="pink">2017</span></p>
         <h1 class="display">About <span class="outline">the studio</span></h1>
       </div>
       <p class="mono page-head__intro">Warsaw atelier · Barcelona boutique</p>
     </div>
 
     <div class="about">
-      <figure class="about__figure">
-        <div class="about__jacket" role="img" aria-label="Blue denim jacket with a rainbow fringe across the back">
-          <img src="assets/img/jackets/blue.webp?v=2" width="1100" height="1188" alt="">
-          <img src="assets/img/decals/back-rainbow.webp?v=2" width="1100" height="1188" alt="">
-        </div>
-        <figcaption class="mono">Fringe has been there from the first piece</figcaption>
+      <figure class="about__figure about__figure--photo">
+        <img src="assets/img/photos/jackob-atelier.webp?v=3" width="900" height="1349" alt="Jackob Buczynski holding up a pair of scissors in his studio, surrounded by piles of clothes and sequinned fabric" fetchpriority="high">
+        <figcaption class="mono">Jackob Buczynski in the atelier</figcaption>
       </figure>
 
       <div class="about__text">
@@ -58,7 +55,13 @@
 
         <section class="about__block">
           <h2 class="mono">How it started</h2>
-          <p>Jackob's grandmother was a seamstress. Before fashion, he was a competitive swimmer. His first piece was a fringed festival jacket, and fringe still runs through the collection today.</p>
+          <div>
+            <p>Jackob's grandmother was a seamstress. Before fashion, he was a competitive swimmer. His first piece was a fringed festival jacket, and fringe still runs through the collection today.</p>
+            <figure class="about__inline about__inline--pair">
+              <img src="assets/img/photos/jackob-fringe-jacket.webp?v=3" width="900" height="1349" alt="Jackob Buczynski holding up a denim jacket with a long multicolour fabric fringe" loading="lazy" decoding="async">
+              <img src="assets/img/photos/jackob-fringe-canopy.webp?v=3" width="720" height="1078" alt="Jackob Buczynski under a canopy of colourful fabric strips, with rails of clothes behind him" loading="lazy" decoding="async">
+            </figure>
+          </div>
         </section>
 
         <section class="about__block">
@@ -68,7 +71,10 @@
 
         <section class="about__block">
           <h2 class="mono">Recognition</h2>
-          <p>Laureate of Visa Young Creators: Recycle the Runway 2026 by the Global Fashion Agenda. Shows at fashion weeks, and a mentor in the REFASHIONED project.</p>
+          <div>
+            <p>Laureate of <span class="pink">Visa Young Creators: Recycle the Runway 2026</span> by the Global Fashion Agenda. Shows at fashion weeks, and a mentor in the REFASHIONED project.</p>
+            <figure class="about__inline"><img src="assets/img/photos/runway-lineup.webp?v=3" width="1400" height="913" alt="A group of models in patchwork and floral pieces posing together in a white studio" loading="lazy" decoding="async"></figure>
+          </div>
         </section>
 
         <section class="about__block">
@@ -79,7 +85,7 @@
     </div>
 
     <section class="statement" aria-label="What the studio stands for">
-      <p class="display">We don't throw away. <span class="outline">We transform.</span></p>
+      <p class="display">We don't throw away. <span class="pink">We transform.</span></p>
       <ul class="values mono">
         <li>Circularity</li>
         <li>Creativity</li>

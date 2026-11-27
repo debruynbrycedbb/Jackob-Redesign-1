@@ -1,7 +1,7 @@
 // Landing page: decals travel past the jacket and land on its back one after another.
 // Pick a decal that has passed (or one that is coming) and it rolls back onto the jacket;
 // automatic cycling then stops until the play button is pressed again.
-import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion, loadInto } from './data.js?v=2';
+import { DENIM, DECALS, KIND_LABEL, img, designUrl, reduceMotion, loadInto } from './data.js?v=3';
 
 const ORDER = [
   'eye-black', 'back-rainbow', 'eye-sea-green', 'sleeve-silver', 'eye-pink', 'back-blue',
@@ -22,6 +22,7 @@ const cycleBtn = document.querySelector('[data-cycle]');
 const cycleText = document.querySelector('[data-cycle-text]');
 const makeBtn = document.querySelector('[data-make]');
 const swatchBox = document.querySelector('[data-swatches]');
+const showroom = document.querySelector('[data-showroom]');
 
 document.querySelector('[data-total]').textContent = String(N).padStart(2, '0');
 
@@ -29,6 +30,7 @@ let current = 2; // Sea Green Eye, as in the reference
 let denim = 'grey';
 let playing = !reduceMotion();
 let timer = null;
+let inView = false; // cycle only while the showroom is on screen
 
 /* ---------- Denim bases ---------- */
 const baseImgs = {};
@@ -190,7 +192,7 @@ function updateMake() {
 function start() {
   playing = true;
   clearInterval(timer);
-  timer = setInterval(() => go(current + 1), STEP_MS);
+  if (inView) timer = setInterval(() => go(current + 1), STEP_MS);
   cycleBtn.classList.add('is-playing'); cycleBtn.classList.remove('is-paused');
   cycleBtn.setAttribute('aria-pressed', 'false');
   cycleText.textContent = 'Designs cycle automatically';
@@ -230,4 +232,8 @@ addEventListener('resize', () => {
   clearTimeout(rz);
   rz = setTimeout(() => stage.classList.remove('no-anim'), 120);
 });
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  if (inView && playing) start(); else clearInterval(timer);
+}, { threshold: 0.35 }).observe(showroom);
 if (playing) start(); else stop();
