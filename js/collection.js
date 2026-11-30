@@ -2,7 +2,7 @@
 // eye and sleeve-fringe combinations and opens the designer (the only customisable product);
 // the others are fixed designs, sold as shown; each card opens its product page (product.html).
 // Rule: a full back fringe never shares a jacket with an eye or a sleeve fringe.
-import { DECALS, PRODUCTS, PRICE, img, designUrl, productUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, denimName, describe, title } from './data.js?v=9';
+import { DECALS, PRODUCTS, PRICE, img, designUrl, productUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, denimName, describe, title } from './data.js?v=10';
 
 // Combinations shown on the first card (eye, sleeve fringe), grey denim only.
 const COMBOS = [

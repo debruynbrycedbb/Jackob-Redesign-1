@@ -2,7 +2,7 @@
 // Every image is drawn on the same 1100 × 1188 canvas, so layers line up when stacked.
 // bbox = the visible part of each decal as fractions of that canvas [x0, y0, x1, y1].
 
-export const V = '9'; // cache-busting version for images (bump with ?v= in the HTML)
+export const V = '10'; // cache-busting version for images (bump with ?v= in the HTML)
 
 export const DENIM = [
   { id: 'grey', name: 'Grey', swatch: '#7c7c79' },
@@ -50,7 +50,7 @@ export function designUrl({ denim = 'grey', back = '', sleeve = '' } = {}) {
 }
 
 // The fixed jackets in The Collection: sold as shown, one piece each. Each has its own product page.
-export const PRICE = '[Price]'; // per-jacket prices to be supplied by the studio
+export const PRICE = '€175'; // every jacket, agreed 30 Nov 2026
 export const SIZES = ['[XS]', '[S]', '[M]', '[L]', '[XL]']; // sizes to be confirmed by the studio
 export const PRODUCTS = [
   { denim: 'grey', back: 'eye-black' },
@@ -86,8 +86,8 @@ export const productUrl = (p) => `product.html?jacket=${p.slug}`;
 
 export const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Price facts confirmed by the team: the custom jacket starts at 750 zł and takes up to 2 weeks.
-export const CUSTOM_FROM = 'From 750 zł';
+// Price: €175 for every jacket, custom ones included (my decision, 30 Nov 2026). Made to order takes up to 2 weeks.
+export const CUSTOM_FROM = '€175';
 export const LEAD_TIME = 'Made to order · up to 2 weeks';
 export const STUDIO_EMAIL = 'hello@jackobbuczynski.com';
 

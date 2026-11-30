@@ -67,7 +67,7 @@ const ES = {
   'Eye appliqués, full back fringes and sleeve fringes on three washes of denim. Want your own combination?':
     'Ojos aplicados, flecos en toda la espalda y flecos en las mangas sobre tres lavados de vaquero. ¿Quieres tu propia combinación?',
   'Your Jacket': 'Tu chaqueta', 'From 750 zł': 'Desde 750 zł', 'Made to order': 'Hecha por encargo', 'up to 2 weeks': 'hasta 2 semanas', 'By hand': 'A mano',
-  '[Price]': '[Precio]', 'Order this jacket →': 'Pedir esta chaqueta →', 'Order this jacket': 'Pedir esta chaqueta', 'Jackets': 'Chaquetas',
+  '[Price]': '[Precio]', '€175': '175 €', 'Order this jacket →': 'Pedir esta chaqueta →', 'Order this jacket': 'Pedir esta chaqueta', 'Jackets': 'Chaquetas',
   'Order request': 'Solicitud de pedido', 'Size': 'Talla', 'Choose a size': 'Elige una talla', 'Close': 'Cerrar',
   'Email this order': 'Enviar este pedido por correo', '[Checkout to be connected]': '[Pago por conectar]',
   'This jacket is sold as shown. Online payment isn\'t connected yet, so the order opens in your email app, addressed to the studio. They confirm the price, size and delivery before sending it.':
