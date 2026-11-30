@@ -1,8 +1,8 @@
 // The home journey: one jacket stays on screen and travels through the story.
 // Each section has a pose for the jacket (where it sits, how big, how it turns, whether it comes apart).
 // Between two sections the pose is blended by scroll position, then smoothed frame by frame.
-import { reduceMotion } from './data.js?v=8';
-import { lang } from './i18n.js?v=8';
+import { reduceMotion } from './data.js?v=9';
+import { lang } from './i18n.js?v=9';
 
 const journey = document.querySelector('[data-journey]');
 const jacket = journey.querySelector('[data-jjacket]');

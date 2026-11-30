@@ -2,7 +2,7 @@
 // Every image is drawn on the same 1100 × 1188 canvas, so layers line up when stacked.
 // bbox = the visible part of each decal as fractions of that canvas [x0, y0, x1, y1].
 
-export const V = '8'; // cache-busting version for images (bump with ?v= in the HTML)
+export const V = '9'; // cache-busting version for images (bump with ?v= in the HTML)
 
 export const DENIM = [
   { id: 'grey', name: 'Grey', swatch: '#7c7c79' },
@@ -48,6 +48,41 @@ export function designUrl({ denim = 'grey', back = '', sleeve = '' } = {}) {
   if (sleeve && !back.startsWith('back-')) p.set('sleeve', sleeve);
   return `design.html?${p}`;
 }
+
+// The fixed jackets in The Collection: sold as shown, one piece each. Each has its own product page.
+export const PRICE = '[Price]'; // per-jacket prices to be supplied by the studio
+export const SIZES = ['[XS]', '[S]', '[M]', '[L]', '[XL]']; // sizes to be confirmed by the studio
+export const PRODUCTS = [
+  { denim: 'grey', back: 'eye-black' },
+  { denim: 'blue', back: 'back-rainbow' },
+  { denim: 'light-blue', sleeve: 'sleeve-silver' },
+  { denim: 'grey', back: 'eye-sea-green', sleeve: 'sleeve-rainbow' },
+  { denim: 'light-blue', back: 'eye-pink' },
+  { denim: 'grey', back: 'back-black' },
+  { denim: 'blue', sleeve: 'sleeve-blue-boho' },
+  { denim: 'blue', back: 'eye-silver', sleeve: 'sleeve-silver' },
+  { denim: 'light-blue', back: 'back-multicolour' },
+  { denim: 'grey', sleeve: 'sleeve-black' },
+  { denim: 'grey', back: 'eye-black', sleeve: 'sleeve-blue-boho' },
+  { denim: 'blue', back: 'back-silver' },
+].map((p) => ({ ...p, slug: [p.denim, p.back, p.sleeve].filter(Boolean).join('-') }));
+export const denimName = (id) => DENIM.find((d) => d.id === id).name;
+// "Eye appliqué + Sleeve fringe"
+export function describe({ back = '', sleeve = '' }) {
+  const isBack = back.startsWith('back-');
+  const parts = [];
+  if (back && !isBack) parts.push('Eye appliqué');
+  if (isBack) parts.push('Full back fringe');
+  if (sleeve) parts.push('Sleeve fringe');
+  return parts.join(' + ');
+}
+// "Sea Green Eye, Rainbow Sleeves"
+export function title({ back = '', sleeve = '' }) {
+  if (back && sleeve) return `${DECALS[back].name}, ${DECALS[sleeve].name.replace(' Fringe', '')} Sleeves`;
+  if (back) return DECALS[back].name;
+  return `${DECALS[sleeve].name.replace(' Fringe', '')} Sleeve Fringe`;
+}
+export const productUrl = (p) => `product.html?jacket=${p.slug}`;
 
 export const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

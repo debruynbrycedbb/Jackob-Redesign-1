@@ -128,6 +128,26 @@ const ES = {
   'Your name': 'Tu nombre', 'Your email': 'Tu correo', 'Topic': 'Tema', 'An order': 'Un pedido', 'A custom jacket': 'Una chaqueta a medida',
   'Visiting the atelier or boutique': 'Visitar el taller o la boutique', 'Something else': 'Otra cosa', 'Message': 'Mensaje',
   'Write the email': 'Escribir el correo', 'Check your email address.': 'Revisa tu dirección de correo.',
+
+  // breadcrumb trail (every page except home)
+  'Home': 'Inicio', 'Breadcrumb': 'Ruta de navegación', 'The Collection': 'La colección',
+
+  // product page
+  'Photo': 'Foto', 'Back view': 'Vista trasera', 'View this jacket →': 'Ver esta chaqueta →',
+  'Every piece starts as denim that already had a life and is reworked by hand in the Warsaw atelier. The design follows the fabric, so this exact jacket exists once: it is sold as shown.':
+    'Cada pieza empieza como un vaquero que ya tuvo una vida y se transforma a mano en el taller de Varsovia. El diseño sigue al tejido, así que esta chaqueta existe una sola vez: se vende tal como se muestra.',
+  'Made': 'Hecha', 'Pieces': 'Piezas', '[TBC]': '[Por confirmar]', 'Size guide [TBC]': 'Guía de tallas [Por confirmar]',
+  'Online payment isn\'t connected yet, so the order opens in your email app, addressed to the studio. They confirm the price, size and delivery before sending it.':
+    'El pago online aún no está conectado, así que el pedido se abre en tu aplicación de correo, dirigido al estudio. Te confirmarán el precio, la talla y la entrega antes del envío.',
+  'Shipping': 'Envío', 'Shipped with': 'Enviada con',
+  'Your jacket travels with SEUR S.A. (Central Services). To keep the delivery\'s footprint low, choose a SEUR Pickup point or locker instead of a home delivery.':
+    'Tu chaqueta viaja con SEUR S.A. (Central Services). Para que la entrega deje menos huella, elige un punto Pickup o una taquilla de SEUR en lugar de la entrega a domicilio.',
+  'lower climate impact for each parcel delivered to a locker, according to SEUR': 'menos impacto climático por cada paquete entregado en una taquilla, según SEUR',
+  '5,000+': '5000+', 'SEUR Pickup points in convenience stores and lockers': 'puntos Pickup de SEUR en tiendas de conveniencia y taquillas',
+  'the year SEUR aims to reach net zero emissions': 'el año en que SEUR quiere llegar a cero emisiones netas',
+  'Delivery time': 'Plazo de entrega', 'Shipping cost': 'Gastos de envío', 'Packaging': 'Embalaje',
+  'Figures as published by SEUR:': 'Cifras publicadas por SEUR:', ', checked 30 Nov 2026.': ', consultado el 30 nov 2026.',
+  'More one-of-ones': 'Más piezas únicas', 'Other jackets': 'Otras chaquetas',
 };
 
 // page titles and descriptions
@@ -140,6 +160,8 @@ const META = {
     'Diseña tu propia chaqueta vaquera Jackob Buczynski: elige el vaquero, un ojo aplicado o flecos en toda la espalda, y flecos en las mangas. Hecha a mano por encargo.'],
   'About · Jackob Buczynski': ['Nosotros · Jackob Buczynski',
     'Jackob Buczynski es una marca polaca de upcycling fundada en 2017: ropa única transformada a mano a partir de tejidos que ya tuvieron una vida. Taller en Varsovia, boutique en Gràcia, Barcelona.'],
+  'Jacket · Jackob Buczynski': ['Chaqueta · Jackob Buczynski',
+    'Una chaqueta vaquera única de Jackob Buczynski, transformada a mano en el taller de Varsovia y vendida tal como se muestra.'],
   'Contact · Jackob Buczynski': ['Contacto · Jackob Buczynski',
     'Contacta con Jackob Buczynski: correo, teléfono, el taller de Varsovia y la boutique de Gràcia en Barcelona, con horarios.'],
 };
