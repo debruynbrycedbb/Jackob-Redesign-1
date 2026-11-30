@@ -2,8 +2,8 @@
 // eye and sleeve-fringe combinations and opens the designer (the only customisable product);
 // the others are fixed designs, ordered as shown.
 // Rule: a full back fringe never shares a jacket with an eye or a sleeve fringe.
-import { DENIM, DECALS, img, designUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=7';
-import { t } from './i18n.js?v=7';
+import { DENIM, DECALS, img, designUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL } from './data.js?v=8';
+import { t } from './i18n.js?v=8';
 
 const PRICE = '[Price]'; // per-jacket prices to be supplied by the studio
 
