@@ -1,7 +1,7 @@
 // Design yours: pick the denim, the back (eye appliqué or full back fringe) and the sleeves.
 // A full back fringe already includes the sleeves, so it never goes with an eye or a sleeve fringe.
-import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL, loadInto } from './data.js?v=10';
-import { t } from './i18n.js?v=10';
+import { DENIM, DECALS, ids, img, designUrl, CUSTOM_FROM, LEAD_TIME, STUDIO_EMAIL, loadInto } from './data.js?v=11';
+import { t } from './i18n.js?v=11';
 
 const $ = (s) => document.querySelector(s);
 const preview = $('[data-preview]');

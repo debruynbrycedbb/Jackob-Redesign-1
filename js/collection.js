@@ -2,7 +2,8 @@
 // eye and sleeve-fringe combinations and opens the designer (the only customisable product);
 // the others are fixed designs, sold as shown; each card opens its product page (product.html).
 // Rule: a full back fringe never shares a jacket with an eye or a sleeve fringe.
-import { DECALS, PRODUCTS, PRICE, img, designUrl, productUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, denimName, describe, title } from './data.js?v=10';
+import { DECALS, PRODUCTS, PRICE, img, designUrl, productUrl, reduceMotion, guardImages, CUSTOM_FROM, LEAD_TIME, denimName, describe, title } from './data.js?v=11';
+import { t } from './i18n.js?v=11';
 
 // Combinations shown on the first card (eye, sleeve fringe), grey denim only.
 const COMBOS = [
@@ -66,6 +67,29 @@ PRODUCTS.forEach((p, i) => {
     </li>`);
 });
 guardImages(grid);
+
+/* ---------- Custom atelier categories (from the header menu): ?cat=bags | jackets | seasonal ---------- */
+const CATS = {
+  bags: { name: 'Bags', note: 'No bags in the online atelier yet.' },
+  jackets: { name: 'Jackets' },
+  seasonal: { name: 'Seasonal collections', note: 'No seasonal collection online yet.' },
+};
+const cat = CATS[new URLSearchParams(location.search).get('cat')];
+if (cat) {
+  const last = document.querySelector('[data-crumb-last]');
+  last.removeAttribute('aria-current');
+  last.innerHTML = '<a class="draw" href="collection.html">Custom atelier</a>';
+  last.insertAdjacentHTML('afterend', `<li aria-current="page">${cat.name}</li>`);
+  document.querySelector('[data-cat-kicker]').textContent = cat.name;
+  document.title = `${t(cat.name)} · Jackob Buczynski`;
+  if (cat.note) {
+    grid.hidden = true;
+    const empty = document.querySelector('[data-grid-empty]');
+    empty.innerHTML = `<p class="grid-empty__t">${cat.name}</p><p>${cat.note}</p><p class="mono">[Products to be added]</p>
+      <a class="btn btn--ghost" href="collection.html?cat=jackets">See the jackets</a>`;
+    empty.hidden = false;
+  }
+}
 
 /* ---------- Animate card 1 ---------- */
 const live = document.querySelector('[data-live]');

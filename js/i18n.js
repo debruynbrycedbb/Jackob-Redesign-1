@@ -130,6 +130,10 @@ const ES = {
   'Write the email': 'Escribir el correo', 'Check your email address.': 'Revisa tu dirección de correo.',
 
   // breadcrumb trail (every page except home)
+  'Custom atelier': 'Atelier personalizado', 'More in Custom atelier': 'Más en Atelier personalizado', 'Bags': 'Bolsos',
+  'Seasonal collections': 'Colecciones de temporada', 'No bags in the online atelier yet.': 'Todavía no hay bolsos en el atelier online.',
+  'No seasonal collection online yet.': 'Todavía no hay colección de temporada online.', '[Products to be added]': '[Productos por añadir]',
+  'See the jackets': 'Ver las chaquetas', 'Phone': 'Teléfono',
   'Home': 'Inicio', 'Breadcrumb': 'Ruta de navegación', 'The Collection': 'La colección',
 
   // product page
@@ -154,7 +158,7 @@ const ES = {
 const META = {
   'Jackob Buczynski · Hand-embellished denim jackets': ['Jackob Buczynski · Chaquetas vaqueras decoradas a mano',
     'Chaquetas vaqueras únicas de Jackob Buczynski, transformadas a mano en Varsovia a partir de tejidos que ya tuvieron una vida. Sigue una chaqueta a través de la historia, elige un diseño y visita la boutique de Gràcia.'],
-  'The Collection · Jackob Buczynski': ['La colección · Jackob Buczynski',
+  'Custom atelier · Jackob Buczynski': ['Atelier personalizado · Jackob Buczynski',
     'Chaquetas vaqueras de Jackob Buczynski: ojos aplicados, flecos en toda la espalda y flecos en las mangas sobre vaquero gris, azul y azul claro, a la venta tal como se muestran.'],
   'Design yours · Jackob Buczynski': ['Diseña la tuya · Jackob Buczynski',
     'Diseña tu propia chaqueta vaquera Jackob Buczynski: elige el vaquero, un ojo aplicado o flecos en toda la espalda, y flecos en las mangas. Hecha a mano por encargo.'],

@@ -1,7 +1,7 @@
 // Product page for one fixed jacket from The Collection: product.html?jacket=<slug>.
 // The picture is the star (left); name, price, details, sizes, order and SEUR shipping on the right.
-import { DECALS, PRODUCTS, PRICE, SIZES, img, denimName, describe, title, productUrl, guardImages, STUDIO_EMAIL } from './data.js?v=10';
-import { t } from './i18n.js?v=10';
+import { DECALS, PRODUCTS, PRICE, SIZES, img, denimName, describe, title, productUrl, guardImages, STUDIO_EMAIL } from './data.js?v=11';
+import { t } from './i18n.js?v=11';
 
 const $ = (s) => document.querySelector(s);
 const slug = new URLSearchParams(location.search).get('jacket');
